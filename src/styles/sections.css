@@ -1770,3 +1770,11 @@ html:not(.js) .no-js-note {
   letter-spacing: -0.05em;
   margin-bottom: 0.5rem;
 }
+
+/* Defer rendering work for sections far below the fold (perceived speed on long pages). */
+@supports (content-visibility: auto) {
+  main > .section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}

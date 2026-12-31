@@ -94,9 +94,11 @@ const ld = [
           <div class="hero-frame">
             <img
               src="/images/general/hero-cinema.jpg"
+              srcset="/images/general/hero-cinema-700.jpg 700w, /images/general/hero-cinema.jpg 1400w"
+              sizes="(max-width: 900px) 92vw, 600px"
               alt="A camera operator filming a scene on location with production lighting and a monitor in the foreground."
-              width="1800"
-              height="1145"
+              width="1400"
+              height="890"
               fetchpriority="high"
               decoding="async"
             />
@@ -152,7 +154,7 @@ const ld = [
         <div data-reveal style="--reveal-delay:120ms">
           <div class="media-stack">
             <figure class="media-figure media-figure--wide" style="aspect-ratio: 4 / 3.2">
-              <img src="/images/general/studio-light.jpg" alt="A professional studio light on a stand in a clean, bright studio." width="746" height="663" loading="lazy" decoding="async" />
+              <img src="/images/general/studio-light.jpg" alt="A professional studio light on a stand in a clean, bright studio." width="720" height="640" loading="lazy" decoding="async" />
             </figure>
           </div>
           <p class="figure-caption" style="margin-top:1.6rem">
@@ -176,7 +178,7 @@ const ld = [
           const img = showcaseImages[cat.slug];
           return (
             <a class="showcase-item" href={`/services/${cat.slug}/`} data-reveal>
-              <img src={img.src} alt={img.alt} width="1440" height="778" loading="lazy" decoding="async" />
+              <img src={img.src} alt={img.alt} width="1100" height="594" loading="lazy" decoding="async" />
               <div class="showcase-content">
                 <span class="num">0{i + 1}</span>
                 <h3>{cat.title}</h3>
