@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+
+# local tooling
+*.log
+.DS_Store
+.idea/
+.vscode/
+playwright-report/
+test-results/
+screenshots/
+
+# private source documents and backups (kept out of the public repository)
+Brothers Ent Updated Profile1.pdf
+*.pdf
+private/
+backups/

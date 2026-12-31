@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Faq from '../components/Faq.astro';
+import CTABand from '../components/CTABand.astro';
+import { site } from '../data/site';
+import { categoryServices, servicesInCategory } from '../data/services';
+import { projects, categoryLabel, projectHref } from '../data/projects';
+import { generalProcess } from '../data/process';
+import { clients, clientNote } from '../data/clients';
+import { homepageFaqs } from '../data/faqs';
+import { organizationSchema, websiteSchema, webPageSchema, faqSchema } from '../lib/schema';
+
+const showcaseCaps: Record<string, string[]> = {
+  'film-production': ['Ad films', 'Corporate films', 'Documentaries', '2D & 3D animation'],
+  'event-management': ['Event design', 'Fabrication', 'Exhibition stalls', 'Live streaming'],
+  'branding-marketing': ['Branding', 'Web development', 'E-commerce', 'Digital marketing'],
+  'product-launch-promotions': ['Product shoots', 'Model shoots', 'Product video', 'Launch events'],
+};
+
+const showcaseImages: Record<string, { src: string; alt: string }> = {
+  'film-production': { src: '/images/services/film-set.jpg', alt: 'A film crew filming on a bright production set with a cinema camera on a tripod.' },
+  'event-management': { src: '/images/services/event-stage.jpg', alt: 'A corporate conference stage with a wide LED screen, stage lighting and a seated audience.' },
+  'branding-marketing': { src: '/images/services/branding-desk.jpg', alt: 'A creative design desk with colour swatches, printed brand layouts and a laptop.' },
+  'product-launch-promotions': { src: '/images/services/product-studio.jpg', alt: 'A product photography studio with a cosmetic bottle on a white sweep and softbox lighting.' },
+};
+
+const featured = ['namaste-india', 'ncc-event-2021', 'lets-get-gudiya-into-school', 'iimcaa', 'rural-voice', 'naught-gabru']
+  .map((slug) => projects.find((p) => p.slug === slug)!)
+  .filter(Boolean);
+
+const capabilities = [
+  { title: 'Live-action production', text: 'Filming on location and on set with a planned shot list, lighting and sound.' },
+  { title: 'Corporate films', text: 'Organisation profiles, milestone films and summit films that build credibility.' },
+  { title: 'Advertising films', text: 'Campaign films built around one clear idea and a strong visual.' },
+  { title: 'Documentary storytelling', text: 'Real people, real places and stories told with honesty and clear structure.' },
+  { title: '2D animation', text: 'Motion graphics and illustrated animation for explainers and campaigns.' },
+  { title: '3D animation', text: 'Product and technical animation that makes complex ideas easy to see.' },
+  { title: 'Stop motion', text: 'Frame-by-frame animation for tactile and distinctive visual storytelling.' },
+  { title: 'Still photography', text: 'Event, campaign and product photography for print and digital use.' },
+  { title: 'Event production', text: 'Conferences, festivals, summits, launches and alumni events, planned and executed.' },
+  { title: 'Event fabrication', text: 'Stage, backdrop and exhibition stall design and fabrication, installed on site.' },
+  { title: 'Live streaming', text: 'Multi-camera live production with backup recording for online audiences.' },
+  { title: 'Digital campaigns', text: 'Campaign content, social creative and digital promotion across platforms.' },
+];
+
+const reasons = [
+  { title: 'More than a decade of experience', text: 'Brothers Entertainment brings more than ten years of expertise in video production and event management across films, events and campaigns.' },
+  { title: 'Integrated creative services', text: 'Films, events, branding, marketing and product promotions are delivered by one team, so the idea stays consistent across every touchpoint.' },
+  { title: 'Attention to detail', text: 'Every brief is studied closely. From a single frame to a full stage setup, the small details are planned, not left to chance.' },
+  { title: 'End-to-end coordination', text: 'Concept, planning, production, fabrication, execution and delivery are coordinated under one plan and one point of contact.' },
+  { title: 'Storytelling and visual production', text: 'Focused content and strong visuals are at the centre of the work, backed by practical production craft.' },
+  { title: 'Practical budgets and planning', text: 'Scope is shaped around the client’s goals, vision, budget and practical needs, with clear plans and realistic schedules.' },
+];
+
+const ld = [
+  organizationSchema(),
+  websiteSchema(),
+  webPageSchema({ title: 'Brothers Entertainment — Creative Production & Event Management', description: site.description, path: '/' }),
+  faqSchema(homepageFaqs),
+];
+---
+
+<BaseLayout
+  title="Brothers Entertainment — Creative Production & Event Management"
+  description="Brothers Entertainment is a creative production and event management company in Gurugram and Lucknow with more than ten years of expertise in films, events, branding and product promotions."
+  path="/"
+  jsonLd={ld}
+>
+  {/* A. HERO */}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-tag"><i aria-hidden="true"></i> Creative production &amp; event management</span>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line"><span style="--d:80ms">Stories That Move.</span></span>
+            <span class="line"><span style="--d:220ms">Experiences That <em>Stay.</em></span></span>
+          </h1>
+          <p class="lead">
+            Brothers Entertainment is a production and event management company with more than ten years of expertise.
+            We create films, live events, brand campaigns and product launches, from the first idea to the final
+            delivery.
+          </p>
+          <div class="btn-row">
+            <a class="btn" href="/portfolio/">
+              Explore Our Work
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn--outline" href="/services/">Discover Our Services</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="/images/general/hero-cinema.jpg"
+              alt="A camera operator filming a scene on location with production lighting and a monitor in the foreground."
+              width="1800"
+              height="1145"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <span class="hero-accent" aria-hidden="true"></span>
+          <div class="hero-chip">
+            <strong>10+ years</strong>
+            <span>of production and event expertise, from idea to execution</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-strip">
+        <ul aria-label="Primary services">
+          {categoryServices.map((c) => (
+            <li><a href={`/services/${c.slug}/`} style="color:inherit;text-decoration:none">{c.title}</a></li>
+          ))}
+        </ul>
+        <span>Gurugram · Lucknow · Projects across India</span>
+      </div>
+    </div>
+  </section>
+
+  {/* B. INTRODUCTION */}
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="split">
+        <div data-reveal>
+          <span class="eyebrow">Who we are</span>
+          <h2 id="intro-title">A production and event team that handles the big picture and the small details.</h2>
+          <div class="prose">
+            <p class="lead">
+              Brothers Entertainment is a creative production and event management company. For more than ten years we
+              have helped organisations tell their stories on screen and create experiences that people remember.
+            </p>
+            <p>
+              We plan and promote festivals and events, produce advertising, corporate and documentary films, and
+              support brands with identity, digital and promotional content. Each project is seen through from start to
+              finish, with the client’s goals, vision, budget and practical needs kept in view.
+            </p>
+            <p>
+              A well-executed film or event can support an organisation’s strategy, carry a marketing plan or build
+              lasting relationships. Our job is to make that happen with clear planning, careful production and a
+              steady hand on the day.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top:1.8rem">
+            <a class="link-arrow" href="/about-us/">
+              More about Brothers Entertainment
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+        </div>
+        <div data-reveal style="--reveal-delay:120ms">
+          <div class="media-stack">
+            <figure class="media-figure media-figure--wide" style="aspect-ratio: 4 / 3.2">
+              <img src="/images/general/studio-light.jpg" alt="A professional studio light on a stand in a clean, bright studio." width="746" height="663" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+          <p class="figure-caption" style="margin-top:1.6rem">
+            From studio work to on-location shoots and large event stages, the team covers every stage of production.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* C. CORE SERVICES */}
+  <section class="section section--soft" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2 id="services-title">Four services. One production team.</h2>
+        <p>Films, events, branding and product promotions. Each service has its own specialists, and they work together when a project needs more than one.</p>
+      </div>
+      <div class="services-showcase" data-reveal-group>
+        {categoryServices.map((cat, i) => {
+          const img = showcaseImages[cat.slug];
+          return (
+            <a class="showcase-item" href={`/services/${cat.slug}/`} data-reveal>
+              <img src={img.src} alt={img.alt} width="1440" height="778" loading="lazy" decoding="async" />
+              <div class="showcase-content">
+                <span class="num">0{i + 1}</span>
+                <h3>{cat.title}</h3>
+                <p>{cat.short}</p>
+                <div class="showcase-caps">
+                  {showcaseCaps[cat.slug].map((c) => <span>{c}</span>)}
+                </div>
+                <span class="link-arrow">
+                  Explore {cat.title}
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {/* D. FEATURED PROJECTS */}
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none">
+        <div style="max-width:640px">
+          <span class="eyebrow">Selected work</span>
+          <h2 id="work-title">Project experience you can see.</h2>
+          <p>Films, events and shoots delivered for institutions, campaigns and product brands. Open any project with a photo to see it larger.</p>
+        </div>
+        <a class="btn btn--ghost" href="/portfolio/">View complete portfolio</a>
+      </div>
+      <div class="portfolio-grid" data-reveal-group>
+        {featured.map((p) => (
+          <div data-reveal>
+            <ProjectCard project={p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* E. CAPABILITIES */}
+  <section class="section section--soft" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Capabilities</span>
+        <h2 id="cap-title">What the team can produce.</h2>
+        <p>Live action and animation, screen and stage, stills and streams. The production capability covers the full range of creative formats.</p>
+      </div>
+      <div class="cap-grid" data-reveal>
+        {capabilities.map((c, i) => (
+          <div class="cap-item">
+            <span class="cap-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* F. CLIENT REFERENCES */}
+  <section class="section" aria-labelledby="clients-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Selected Project Experience</span>
+        <h2 id="clients-title">Organisations featured in our work.</h2>
+        <p>{clientNote}</p>
+      </div>
+      <ul class="client-grid" data-reveal>
+        {clients.slice(0, 8).map((c) => (
+          <li class="client-item">
+            <div class="client-rel">{c.relationship}</div>
+            <h3>{c.name}</h3>
+            <p>{c.work}</p>
+            <div class="client-tags">
+              {c.categories.map((t) => <span class="tag tag--neutral">{t}</span>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-row" style="margin-top:1.8rem">
+        <a class="link-arrow" href="/clients/">
+          See all organisations and assignments
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* G. WHY CHOOSE + I. VISION/MISSION */}
+  <section class="section section--grey" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Brothers Entertainment</span>
+        <h2 id="why-title">A dependable partner from brief to delivery.</h2>
+      </div>
+      <div class="feature-grid" data-reveal-group>
+        {reasons.map((r) => (
+          <div class="feature" data-reveal>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="grid grid-2" style="margin-top:clamp(2.4rem,5vw,4rem)" data-reveal-group>
+        <div class="card card--plain" data-reveal style="padding:clamp(1.5rem,3vw,2.3rem)">
+          <span class="eyebrow">Our Vision</span>
+          <h3 style="font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:0.8rem">Full of wonders and experiences.</h3>
+          <p style="color:var(--muted);margin:0">
+            To become one of the best event management and production teams, applying the most effective principles
+            and practices, and to create every event and film around a one-of-a-kind programme that stays in our
+            clients’ memories.
+          </p>
+        </div>
+        <div class="card card--plain" data-reveal style="padding:clamp(1.5rem,3vw,2.3rem)">
+          <span class="eyebrow">Our Mission</span>
+          <h3 style="font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:0.8rem">Practical, dependable, and built on trust.</h3>
+          <p style="color:var(--muted);margin:0">
+            To deliver the best possible service at practical, acceptable rates for every type of client, and to take
+            care of every major and minor element of a project so that our clients can sit back and trust the team to
+            deliver.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* H. PROCESS */}
+  <section class="section" aria-labelledby="process-title">
+    <div class="container">
+      <div class="split" style="align-items:start">
+        <div>
+          <span class="eyebrow">Our process</span>
+          <h2 id="process-title">A clear workflow, from the first brief to final delivery.</h2>
+          <p class="lead">
+            Every project follows a similar path, though the stages and depth vary with the scope. A product shoot may
+            move through the same steps in a few weeks that an event film takes months to complete.
+          </p>
+          <div class="btn-row" style="margin-top:1.6rem">
+            <a class="btn btn--outline" href="/our-process/">See the process in detail</a>
+          </div>
+        </div>
+        <ol class="timeline" data-reveal-group>
+          {generalProcess.map((step, i) => (
+            <li class="timeline-step" data-reveal>
+              <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="timeline-body">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {/* J. FAQ */}
+  <section class="section section--soft" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <span class="eyebrow">Frequently asked questions</span>
+          <h2 id="faq-title" style="margin-bottom:1.6rem">Questions clients often ask.</h2>
+          <Faq items={homepageFaqs} single={false} />
+        </div>
+        <aside class="content-aside">
+          <div class="aside-card aside-cta">
+            <h3>Have a specific question?</h3>
+            <p>Share your requirement and we will answer it directly.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Contact our team</a>
+          </div>
+          <div class="aside-card">
+            <h3>More questions</h3>
+            <ul>
+              <li><a href="/faq/">Full FAQ page</a></li>
+              <li><a href="/our-process/">How we work</a></li>
+              <li><a href="/services/">All services</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

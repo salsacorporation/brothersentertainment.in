@@ -1,0 +1,153 @@
+---
+import { site, nav } from '../data/site';
+import { categoryServices, servicesInCategory } from '../data/services';
+import { portfolioCategories } from '../data/projects';
+
+const path = Astro.url.pathname;
+const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
+
+function isActive(href: string): boolean {
+  const h = norm(href);
+  if (h === '/') return path === '/';
+  return path === h || path.startsWith(h);
+}
+const servicesActive = path.startsWith('/services/');
+const portfolioActive = path.startsWith('/portfolio/');
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Brothers Entertainment — home">
+      <img src={site.logo} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} fetchpriority="high" />
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {
+          nav.map((item) => {
+            if (item.label === 'Services') {
+              return (
+                <li class="has-drop" data-drop>
+                  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mega-services" aria-haspopup="true">
+                    Services
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <div class="dropdown dropdown--mega" id="mega-services">
+                    <div class="mega-grid">
+                      {categoryServices.map((cat, i) => (
+                        <div class="mega-col">
+                          <h3><span>0{i + 1}</span>{cat.title}</h3>
+                          <a class="mega-title" href={`/services/${cat.slug}/`}>{cat.short}</a>
+                          <ul>
+                            {servicesInCategory(cat.slug).map((s) => (
+                              <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <div class="mega-foot">
+                      <p>Films, events, branding and product launches, produced end to end.</p>
+                      <a class="link-arrow" href="/services/">
+                        View all services
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              );
+            }
+            if (item.label === 'Portfolio') {
+              return (
+                <li class="has-drop" data-drop>
+                  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="drop-portfolio" aria-haspopup="true">
+                    Portfolio
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <div class="dropdown dropdown--simple" id="drop-portfolio">
+                    <a href="/portfolio/">All Work</a>
+                    {portfolioCategories.map((c) => (
+                      <a href={`/portfolio/${c.slug}/`}>{c.label}</a>
+                    ))}
+                  </div>
+                </li>
+              );
+            }
+            return (
+              <li>
+                <a class="nav-link" href={item.href} aria-current={path === norm(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <a class="btn btn--sm header-cta" href="/contact-us/">Discuss Your Project</a>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" id="menu-open">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 12h17M3.5 17h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="mobile-nav-head">
+      <button class="mobile-close" type="button" id="menu-close">
+        Close
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <ul class="mobile-list">
+      <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+      <li><a href="/about-us/" aria-current={path === '/about-us/' ? 'page' : undefined}>About Us</a></li>
+      <li>
+        <details class="mobile-group">
+          <summary>
+            Services
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <div class="mobile-sub">
+            <a href="/services/">All Services</a>
+            {categoryServices.map((cat) => (
+              <>
+                <h4>{cat.title}</h4>
+                <a href={`/services/${cat.slug}/`}>{cat.title} overview</a>
+                {servicesInCategory(cat.slug).map((s) => (
+                  <a href={`/services/${s.slug}/`}>{s.title}</a>
+                ))}
+              </>
+            ))}
+          </div>
+        </details>
+      </li>
+      <li>
+        <details class="mobile-group">
+          <summary>
+            Portfolio
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <div class="mobile-sub">
+            <a href="/portfolio/">All Work</a>
+            {portfolioCategories.map((c) => (
+              <a href={`/portfolio/${c.slug}/`}>{c.label}</a>
+            ))}
+          </div>
+        </details>
+      </li>
+      <li><a href="/clients/" aria-current={path === '/clients/' ? 'page' : undefined}>Clients</a></li>
+      <li><a href="/our-process/" aria-current={path === '/our-process/' ? 'page' : undefined}>Our Process</a></li>
+      <li><a href="/faq/" aria-current={path === '/faq/' ? 'page' : undefined}>FAQ</a></li>
+      <li><a href="/contact-us/" aria-current={path === '/contact-us/' ? 'page' : undefined}>Contact Us</a></li>
+    </ul>
+    <div class="mobile-cta">
+      <a class="btn" href="/contact-us/">Discuss Your Project</a>
+      <a class="btn btn--ghost" href={`tel:${site.phoneRaw}`}>Call {site.phoneDisplay}</a>
+    </div>
+    <p class="mobile-contact">
+      Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+</header>

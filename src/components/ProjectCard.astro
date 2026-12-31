@@ -1,0 +1,67 @@
+---
+import type { Project } from '../data/projects';
+import { categoryLabel, projectHref } from '../data/projects';
+
+interface Props {
+  project: Project;
+  /** show the "View project" link */
+  showLink?: boolean;
+  /** attach a lightbox trigger to the image */
+  lightbox?: boolean;
+}
+const { project: p, showLink = true, lightbox = true } = Astro.props;
+const href = projectHref(p);
+const cats = p.categories.join(' ');
+const search = `${p.title} ${p.client} ${p.summary} ${p.categories.map(categoryLabel).join(' ')}`.toLowerCase();
+---
+
+<article class="project-card" id={`project-${p.slug}`} data-categories={cats} data-search={search}>
+  {
+    p.image ? (
+      <>
+        {lightbox ? (
+          <button
+            class="project-thumb"
+            type="button"
+            data-lightbox
+            data-src={p.image}
+            data-alt={p.imageAlt}
+            data-title={p.title}
+            data-caption={p.summary}
+            aria-label={`View photo: ${p.title}`}
+          >
+            <img src={p.image} alt={p.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
+            <span class="tag thumb-tag">{categoryLabel(p.categories[0])}</span>
+          </button>
+        ) : (
+          <a class="project-thumb" href={href} aria-label={p.title}>
+            <img src={p.image} alt={p.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
+            <span class="tag thumb-tag">{categoryLabel(p.categories[0])}</span>
+          </a>
+        )}
+      </>
+    ) : (
+      <div class="project-thumb project-thumb--text" aria-hidden="true">
+        <span>{p.client}</span>
+      </div>
+    )
+  }
+  <div class="project-body">
+    <span class="project-client">{p.client}</span>
+    <h3>{p.title}</h3>
+    <p>{p.summary}</p>
+    <div class="project-meta">
+      {p.categories.map((c) => categoryLabel(c)).join(' · ')}
+    </div>
+    {
+      showLink && p.page && (
+        <a class="link-arrow" href={href}>
+          View project
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+</article>

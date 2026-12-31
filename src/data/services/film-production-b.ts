@@ -1,0 +1,213 @@
+import type { ServiceEntry } from './types';
+import { categoryImages } from './types';
+
+export const filmProductionB: ServiceEntry[] = [
+  {
+    slug: 'short-films',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Short Films',
+    h1: 'Short Film Production',
+    short: 'Compact narrative films for campaigns, festivals, brands and social messages.',
+    metaTitle: 'Short Film Production Services | Brothers Entertainment',
+    metaDescription:
+      'Short film production by Brothers Entertainment: story development, casting, filming and post-production for narrative, campaign and social short films.',
+    image: categoryImages.hero,
+    imageAlt: 'A camera operator filming a scene on a misty location set with production lighting.',
+    intro: [
+      'A short film can say a great deal in a few minutes. Brothers Entertainment develops and produces short films for social campaigns, brand storytelling and creative showcases.',
+      'Every short film is treated as a complete narrative project, with a tight script, well-chosen locations and a finish that makes the limited running time work in its favour.',
+    ],
+    includes: [
+      'Story development and screenplay',
+      'Casting and rehearsal',
+      'Location scouting and production design',
+      'Cinematography and production sound',
+      'Editing, colour grading and sound design',
+      'Original music or licensed music',
+      'Titles, credits and festival formats',
+      'Subtitles and social cut-downs',
+    ],
+    applications: [
+      'Social message campaigns',
+      'Brand storytelling and content marketing',
+      'Public awareness and government campaigns',
+      'Festival and competition entries',
+      'Institutional and educational projects',
+    ],
+    approach: [
+      'Short films are won in the script. The team works on the story until every scene earns its place, then plans the shoot so that the film is achievable within the schedule and budget.',
+      'Production keeps the focus on performance and visual clarity. In post-production the pace of the edit and the sound design carry the emotion of the story.',
+    ],
+    workflow: [
+      { title: 'Idea', text: 'Develop the story idea, theme and message.' },
+      { title: 'Script', text: 'Write and refine the screenplay and storyboard.' },
+      { title: 'Pre-production', text: 'Cast, crew, locations, schedule and budget are fixed.' },
+      { title: 'Filming', text: 'Shoot the film scene by scene as per plan.' },
+      { title: 'Post-production', text: 'Edit, grade, sound design, music and titles.' },
+      { title: 'Premiere and delivery', text: 'Final screening version, plus online and social formats.' },
+    ],
+    deliverables: [
+      'Final short film in festival and online formats',
+      'Subtitled version',
+      'Social media trailer or cut-down where in scope',
+      'Poster and stills where in scope',
+      'Archived project files',
+    ],
+    related: ['advertising-films', 'documentary-films', 'music-videos', 'animation'],
+    faqs: [
+      {
+        q: 'Can a short film be produced for a brand rather than for a festival?',
+        a: 'Yes. Short films are produced for brand storytelling, campaigns and public messages as well as for festival and creative showcases.',
+      },
+      {
+        q: 'Do you write the story or does the client provide it?',
+        a: 'Both are possible. The team can develop the story from a brief, or work from a script or idea supplied by the client.',
+      },
+      {
+        q: 'What is the typical runtime of a short film?',
+        a: 'Runtime depends on the story and the platform. Campaign short films are often a few minutes long, while festival entries can be longer. The target runtime is agreed before scripting.',
+      },
+    ],
+    projectSlugs: ['lets-get-gudiya-into-school', 'what-if'],
+  },
+  {
+    slug: 'music-videos',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Music Videos',
+    h1: 'Music Video Production',
+    short: 'Visual production for songs and music releases, from concept to final cut.',
+    metaTitle: 'Music Video Production Services | Brothers Entertainment',
+    metaDescription:
+      'Music video production by Brothers Entertainment: concept development, filming, choreography coordination, editing and colour grading for music releases.',
+    image: categoryImages.film,
+    imageAlt: 'A production crew filming on a bright studio set with a cinema camera on a tripod.',
+    intro: [
+      'A music video turns a song into a visual experience. Brothers Entertainment produces music videos for artists, labels and promotional releases, building a visual concept that matches the mood and rhythm of the track.',
+      'The work can be a performance-led video, a narrative story or a stylised visual piece, filmed on a set, on location or a combination of both.',
+    ],
+    includes: [
+      'Concept development from the song and brief',
+      'Treatment, moodboard and shot list',
+      'Set, location and styling planning',
+      'Choreography and performance coordination',
+      'Multi-camera and steady-cam filming',
+      'Rhythm-based editing and visual effects',
+      'Colour grading and finishing',
+      'Lyric video and social cut-down formats',
+    ],
+    applications: [
+      'Independent and label music releases',
+      'Artist promotion and channel content',
+      'Festival and event theme songs',
+      'Brand jingles and campaign tracks',
+      'Cover songs and live session videos',
+    ],
+    approach: [
+      'The song sets the plan. The team listens to the track and maps the visual beats, then develops a treatment that the artist can review before the shoot.',
+      'On set, performance and visuals are captured with the edit in mind. Post-production matches cuts to the music and finishes the look with a consistent grade.',
+    ],
+    workflow: [
+      { title: 'Song brief', text: 'Listen to the track and agree the visual direction and budget.' },
+      { title: 'Concept and treatment', text: 'Write the treatment, moodboard and shot list.' },
+      { title: 'Pre-production', text: 'Plan location, set, styling, cast and schedule.' },
+      { title: 'Shoot', text: 'Film performance, narrative and stylised visuals.' },
+      { title: 'Post-production', text: 'Edit to the track, add effects, grade and finish.' },
+      { title: 'Release delivery', text: 'Deliver the master, lyric video and social formats.' },
+    ],
+    deliverables: [
+      'Final music video in HD or 4K',
+      'Lyric video version where in scope',
+      'Vertical and square cut-downs for social media',
+      'Thumbnail frames and stills',
+      'Archived project files',
+    ],
+    related: ['short-films', 'advertising-films', 'animation', 'product-videography'],
+    faqs: [
+      {
+        q: 'Can you produce a lyric video as well as the music video?',
+        a: 'Yes. Lyric videos and animated typography versions can be produced from the same project.',
+      },
+      {
+        q: 'Do you help with the concept if the artist has no idea yet?',
+        a: 'Yes. Concept development from the song and the artist’s brief is part of the service.',
+      },
+      {
+        q: 'Can the video be shot in one day?',
+        a: 'Some music videos can be completed in a single shoot day. The schedule depends on the number of locations, setups and artists involved and is agreed before production.',
+      },
+    ],
+    projectSlugs: [],
+  },
+  {
+    slug: 'animation',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Animation',
+    h1: '2D, 3D & Stop-Motion Animation',
+    short: 'Animation that explains complex ideas, products and processes in clear visual language.',
+    metaTitle: '2D, 3D & Stop-Motion Animation Services | Brothers Entertainment',
+    metaDescription:
+      'Animation services from Brothers Entertainment: 2D animation, 3D animation and stop-motion production for product explainers, technical films and campaigns.',
+    image: categoryImages.animation,
+    imageAlt: 'An animation and editing suite with a large monitor showing a timeline and colourful 3D animation viewports.',
+    intro: [
+      'Animation can show what a camera cannot: how a product works, what happens inside a process, or what a future looks like. Brothers Entertainment produces 2D animation, 3D animation and stop-motion films for corporates, institutions and product campaigns.',
+      'The animation work sits inside the same production team as live action, so animated sequences can be combined with filmed footage in a single film.',
+    ],
+    includes: [
+      '2D animation and motion graphics',
+      '3D modelling, texturing, lighting and rendering',
+      'Stop-motion production',
+      'Product and technical explainer animation',
+      'Logo animation and brand idents',
+      'Character animation and storytelling',
+      'Storyboards and animatics',
+      'Sound design, music and voice-over integration',
+    ],
+    applications: [
+      'Product and technology explainers',
+      'Nano and agricultural product animation',
+      'Corporate films and investor presentations',
+      'Public awareness and educational films',
+      'Social media animated content',
+      'Event openers and stage screen visuals',
+    ],
+    approach: [
+      'Good animation begins with a clear script and a strong storyboard. The team simplifies the subject into a sequence the audience can follow, then builds the visuals, timing and sound around it.',
+      'For 3D work, models are built and lit to match the brand and the product. Every shot is reviewed with the client at the animatic stage before final rendering, so changes stay manageable.',
+    ],
+    workflow: [
+      { title: 'Script and storyboard', text: 'Define the message, write the script and draw the storyboard.' },
+      { title: 'Style development', text: 'Set the visual style, characters, colours and 3D look.' },
+      { title: 'Animatic', text: 'Create a timed animatic with a guide voice-over for approval.' },
+      { title: 'Animation', text: 'Animate the scenes and model, light and render 3D shots.' },
+      { title: 'Finish', text: 'Add sound, music, voice-over, titles and final colour.' },
+      { title: 'Delivery', text: 'Deliver final master and platform-specific versions.' },
+    ],
+    deliverables: [
+      'Final animated film in agreed formats',
+      'Animatic and storyboard files for reference',
+      'Social media cut-downs where in scope',
+      'Logo stings or idents where in scope',
+      'Archived animation project files',
+    ],
+    related: ['corporate-films', 'advertising-films', 'product-videography', 'short-films'],
+    faqs: [
+      {
+        q: 'Which animation styles do you produce?',
+        a: 'The team produces 2D animation and motion graphics, 3D animation and stop-motion, and can combine animation with live-action footage.',
+      },
+      {
+        q: 'Can you make a 3D animation to explain a product?',
+        a: 'Yes. Product and technical explainer animation is a core part of the animation service. Nano Fertilizer is an example of a 3D animation film produced for IFFCO.',
+      },
+      {
+        q: 'Can we see a preview before the animation is finished?',
+        a: 'Yes. An animatic with timing and guide voice-over is shared for approval before final animation and rendering.',
+      },
+    ],
+    projectSlugs: ['nano-fertilizer'],
+  },
+];

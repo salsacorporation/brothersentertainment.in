@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import Faq from '../../components/Faq.astro';
+import { categoryServices, servicesInCategory } from '../../data/services';
+import { projects } from '../../data/projects';
+import { serviceSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+];
+
+const images: Record<string, string> = {
+  'film-production': '/images/services/film-set.jpg',
+  'event-management': '/images/services/event-stage.jpg',
+  'branding-marketing': '/images/services/branding-desk.jpg',
+  'product-launch-promotions': '/images/services/product-studio.jpg',
+};
+const alt: Record<string, string> = {
+  'film-production': 'A film crew on a bright production set with a cinema camera on a tripod.',
+  'event-management': 'A conference stage with a wide screen, stage lighting and seated audience.',
+  'branding-marketing': 'A creative design desk with colour swatches, printed brand layouts and a laptop.',
+  'product-launch-promotions': 'A product photography studio with a product on a white sweep and softbox lights.',
+};
+
+const showcaseProjects = ['namaste-india', 'rural-voice', 'nano-fertilizer']
+  .map((s) => projects.find((p) => p.slug === s)!)
+  .filter(Boolean);
+
+const overviewFaqs = [
+  {
+    q: 'How do I know which service I need?',
+    a: 'Share your objective in a short brief. If a project needs more than one service, for example a launch event with a product film and social content, the team will suggest the right mix in the proposal.',
+  },
+  {
+    q: 'Can two or more services be combined in one project?',
+    a: 'Yes. Films, events, branding and product promotions are delivered by one team, so they can be planned and executed together under one schedule and budget.',
+  },
+  {
+    q: 'Do you work with clients outside Gurugram and Lucknow?',
+    a: 'Yes. Projects are delivered at client locations across India. Travel, stay and local production requirements are included in the project plan.',
+  },
+];
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'Services — Films, Events, Branding & Product Promotions',
+    description: 'Explore the services of Brothers Entertainment: film production, event management, branding and marketing, and product launches and promotions.',
+    path: '/services/',
+  }),
+  ...categoryServices.map((c) =>
+    serviceSchema({ name: c.h1, description: c.metaDescription, path: `/services/${c.slug}/`, category: 'Creative production and event management' })
+  ),
+];
+---
+
+<BaseLayout
+  title="Services — Film, Event, Branding & Product Promotion Services"
+  description="Services from Brothers Entertainment: film production, event management, branding and marketing, and product launches and promotions, with detailed pages for each service."
+  path="/services/"
+  image="/images/services/film-set.jpg"
+  imageAlt="A film crew on a production set with a cinema camera."
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h1>Creative services that work together.</h1>
+          <p class="lead">
+            Brothers Entertainment combines visual production, event management, marketing and promotional services.
+            A single team can plan a campaign, produce its films and photographs, build its event and carry it to its
+            audience.
+          </p>
+          <div class="btn-row" style="margin-top:1.6rem">
+            <a class="btn" href="/contact-us/">Discuss Your Project</a>
+            <a class="btn btn--outline" href="/portfolio/">See our work</a>
+          </div>
+        </div>
+        <div class="page-hero-aside">
+          <strong>21 services, 4 primary categories</strong>
+          Every detailed service page covers scope, applications, approach, workflow, deliverables and project experience.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {categoryServices.map((cat, i) => (
+        <article class="content-block" style={i === 0 ? 'margin-top:0;padding-top:0;border-top:0' : ''} aria-labelledby={`cat-${cat.slug}`}>
+          <div class="split" style={`align-items:center; ${i % 2 === 1 ? 'direction:rtl' : ''}`}>
+            <div style="direction:ltr">
+              <span class="eyebrow">0{i + 1} · Primary service</span>
+              <h2 id={`cat-${cat.slug}`}>{cat.title}</h2>
+              <p class="lead">{cat.short}</p>
+              <p style="color:var(--ink-2)">{cat.intro[0]}</p>
+              <ul class="check-list" style="margin:1.2rem 0 1.6rem">
+                {cat.includes.slice(0, 5).map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="btn-row">
+                <a class="btn btn--sm" href={`/services/${cat.slug}/`}>Explore {cat.title}</a>
+                <a class="link-arrow" href={`/portfolio/`}>Related work</a>
+              </div>
+              <div class="related-grid" style="margin-top:1.5rem">
+                {servicesInCategory(cat.slug as any).map((c) => (
+                  <a class="related-link" href={`/services/${c.slug}/`}>
+                    <strong>{c.title}</strong>
+                    <span>{c.short}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div style="direction:ltr" data-reveal>
+              <figure class="media-figure media-figure--wide" style="aspect-ratio: 4 / 3.1">
+                <img src={images[cat.slug]} alt={alt[cat.slug]} width="1392" height="752" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Service overview</span>
+        <h2>Capabilities, applications and deliverables.</h2>
+        <p>Each service is planned around the purpose of the project. Below is a quick view of how the four primary services are applied.</p>
+      </div>
+      <div class="grid grid-2">
+        {categoryServices.map((cat) => (
+          <div class="card" style="padding:clamp(1.4rem,2.4vw,2rem)">
+            <h3>{cat.title}</h3>
+            <p style="color:var(--muted);font-size:0.95rem">{cat.short}</p>
+            <h4 style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin:1rem 0 0.5rem">Typical applications</h4>
+            <ul class="check-list" style="font-size:0.93rem">
+              {cat.applications.slice(0, 3).map((a) => <li>{a}</li>)}
+            </ul>
+            <h4 style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin:1rem 0 0.5rem">Possible deliverables</h4>
+            <ul class="check-list" style="font-size:0.93rem">
+              {cat.deliverables.slice(0, 3).map((a) => <li>{a}</li>)}
+            </ul>
+            <a class="link-arrow" style="margin-top:1.1rem;align-self:flex-start" href={`/services/${cat.slug}/`}>
+              Full {cat.title} details
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none">
+        <div style="max-width:620px">
+          <span class="eyebrow">Relevant work</span>
+          <h2>Projects that show the services in action.</h2>
+        </div>
+        <a class="btn btn--ghost" href="/portfolio/">View complete portfolio</a>
+      </div>
+      <div class="portfolio-grid">
+        {showcaseProjects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <span class="eyebrow">Service FAQs</span>
+          <h2 style="margin-bottom:1.6rem">Before you send a brief.</h2>
+          <Faq items={overviewFaqs} />
+        </div>
+        <aside class="content-aside">
+          <div class="aside-card aside-cta">
+            <h3>Not sure where to start?</h3>
+            <p>Send a short description of your requirement. We will help define the scope.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Discuss Your Project</a>
+          </div>
+          <div class="aside-card">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/our-process/">Our process</a></li>
+              <li><a href="/faq/">Full FAQ</a></li>
+              <li><a href="/clients/">Clients and experience</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

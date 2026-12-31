@@ -1,0 +1,71 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Copyright Policy"
+  h1="Copyright Policy"
+  description="Copyright Policy for the Brothers Entertainment website: ownership of website content, original creative work, client-owned material and how to raise a copyright concern."
+  path="/copyright-policy/"
+  intro="This policy explains how creative material on this website is owned and how copyright concerns can be raised."
+>
+  <h2>1. Website content ownership</h2>
+  <p>
+    Unless otherwise stated, the original content of this website — including its design, text, layout, graphics,
+    illustrations, logo and original photographs — is owned by Brothers Entertainment or used with permission. It is
+    protected by applicable copyright and other intellectual property laws.
+  </p>
+
+  <h2>2. Original creative work</h2>
+  <p>
+    Films, animations, event designs, campaign visualisations, photographs and written content created by Brothers
+    Entertainment are original creative work. Ownership and usage rights for commissioned work are set out in the
+    written agreement for each project.
+  </p>
+
+  <h2>3. Client-owned material</h2>
+  <p>
+    Client names, logos, products, brands, footage and other materials remain the property of their respective owners.
+    Brothers Entertainment does not claim ownership of client brands or of project assets supplied by a client.
+  </p>
+
+  <h2>4. Third-party trademarks</h2>
+  <p>
+    Organisation names and product names that appear on this website, such as those of organisations featured in our
+    portfolio, are the trademarks of their owners. They are shown for identification and for describing documented
+    project work only.
+  </p>
+
+  <h2>5. Portfolio usage</h2>
+  <p>
+    Project photographs and titles from the company profile are shown on this website to present documented experience.
+    Their appearance does not transfer any rights to visitors. You may not copy, republish, edit or use them for any
+    purpose without written permission from Brothers Entertainment and, where relevant, the rights holder.
+  </p>
+
+  <h2>6. Permitted use</h2>
+  <p>You may:</p>
+  <ul>
+    <li>view the website and print pages for personal, non-commercial reference;</li>
+    <li>share links to pages on this website; and</li>
+    <li>quote short extracts with clear attribution to Brothers Entertainment and a link to the source page.</li>
+  </ul>
+  <p>Any other reproduction, distribution or commercial use needs prior written permission.</p>
+
+  <h2>7. Raising a copyright concern</h2>
+  <p>
+    If you believe that content on this website infringes your copyright or other rights, please write to
+    <a href={`mailto:${site.email}`}>{site.email}</a> with:
+  </p>
+  <ul>
+    <li>your name, organisation and contact details;</li>
+    <li>the page and material concerned;</li>
+    <li>a description of the work you believe is infringed and your right to it; and</li>
+    <li>any supporting information that helps us review the concern.</li>
+  </ul>
+  <p>
+    We will review the concern promptly and, where it is valid, remove or correct the material or add appropriate credit.
+    You can also reach us by phone on {site.phoneDisplay}.
+  </p>
+</PolicyLayout>

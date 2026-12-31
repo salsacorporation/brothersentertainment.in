@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Faq from '../../components/Faq.astro';
+import CTABand from '../../components/CTABand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { site } from '../../data/site';
+import { allServices, categoryServices, servicesInCategory, getCategory } from '../../data/services';
+import type { ServiceEntry, CategorySlug } from '../../data/services';
+import { projects } from '../../data/projects';
+import { serviceSchema, breadcrumbSchema, webPageSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return allServices.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceEntry;
+}
+const { service: s } = Astro.props;
+const path = `/services/${s.slug}/`;
+const isCategory = s.kind === 'category';
+const category = getCategory(s.category);
+const children = isCategory ? servicesInCategory(s.slug as CategorySlug) : [];
+const siblings = isCategory ? [] : servicesInCategory(s.category).filter((x) => x.slug !== s.slug);
+const parentLabel = isCategory ? 'Services' : category.title;
+
+const crumbs = isCategory
+  ? [
+      { name: 'Home', href: '/' },
+      { name: 'Services', href: '/services/' },
+      { name: s.title, href: path },
+    ]
+  : [
+      { name: 'Home', href: '/' },
+      { name: 'Services', href: '/services/' },
+      { name: category.title, href: `/services/${category.slug}/` },
+      { name: s.title, href: path },
+    ];
+
+const relatedServices = s.related
+  .map((slug) => allServices.find((x) => x.slug === slug))
+  .filter((x): x is ServiceEntry => Boolean(x));
+
+const relatedProjects = s.projectSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const ld = [
+  serviceSchema({ name: s.h1, description: s.metaDescription, path, category: category.title }),
+  breadcrumbSchema(crumbs),
+  webPageSchema({ title: s.metaTitle, description: s.metaDescription, path }),
+  faqSchema(s.faqs),
+];
+---
+
+<BaseLayout title={s.metaTitle} description={s.metaDescription} path={path} image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
+  <section class="page-hero page-hero--image" style={`--hero-img: url('${s.image}')`}>
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          {isCategory ? <span class="tag">Primary service</span> : <span class="tag">{category.title}</span>}
+          <h1>{s.h1}</h1>
+          <p class="lead">{s.short}</p>
+          <div class="btn-row" style="margin-top:1.6rem">
+            <a class="btn btn--light" href="/contact-us/">Discuss Your Project</a>
+            {isCategory ? (
+              <a class="btn" href="#capabilities">Key capabilities</a>
+            ) : (
+              <a class="btn" href={`/services/${category.slug}/`}>Back to {category.title}</a>
+            )}
+          </div>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Brothers Entertainment</strong>
+          {site.experienceStatement}. {isCategory ? 'Explore the individual services below.' : `Part of our ${category.title} service.`}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <div class="content-block">
+            <span class="eyebrow">Overview</span>
+            <div class="prose">
+              {s.intro.map((p, i) => (
+                <p class={i === 0 ? 'lead' : undefined}>{p}</p>
+              ))}
+            </div>
+          </div>
+
+          <div class="content-block" id="capabilities">
+            <h2>What this service includes</h2>
+            <ul class="check-list overview-grid">
+              {s.includes.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          {isCategory && (
+            <div class="content-block">
+              <h2>Services in {s.title}</h2>
+              <p>Each service below has its own page with scope, approach and deliverables.</p>
+              <div class="related-grid" style="margin-top:1.4rem">
+                {children.map((c) => (
+                  <a class="related-link" href={`/services/${c.slug}/`}>
+                    <strong>{c.title}</strong>
+                    <span>{c.short}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="content-block">
+            <h2>Typical applications</h2>
+            <ul class="check-list overview-grid">
+              {s.applications.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>Our approach</h2>
+            <div class="prose">
+              {s.approach.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>Typical project workflow</h2>
+            <p>The stages below show how a project usually moves forward. The exact steps and timeline are agreed in the proposal for each project.</p>
+            <ol class="timeline timeline--compact" style="margin-top:1.6rem">
+              {s.workflow.map((step, i) => (
+                <li class="timeline-step">
+                  <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="timeline-body">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="content-block">
+            <h2>Possible deliverables</h2>
+            <ul class="check-list">
+              {s.deliverables.map((item) => <li>{item}</li>)}
+            </ul>
+            <p style="margin-top:1rem;font-size:0.9rem;color:var(--muted)">
+              Deliverables depend on the agreed scope. Final formats, versions and handover files are confirmed in the proposal.
+            </p>
+          </div>
+
+          {relatedProjects.length > 0 && (
+            <div class="content-block">
+              <h2>Relevant project experience</h2>
+              <p>Documented work from the Brothers Entertainment company profile.</p>
+              <div class="portfolio-grid" style="margin-top:1.4rem">
+                {relatedProjects.map((p) => <ProjectCard project={p} />)}
+              </div>
+            </div>
+          )}
+
+          <div class="content-block">
+            <h2>Frequently asked questions</h2>
+            <Faq items={s.faqs} />
+          </div>
+
+          <div class="content-block">
+            <h2>Related services</h2>
+            <div class="related-grid">
+              {relatedServices.map((r) => (
+                <a class="related-link" href={`/services/${r.slug}/`}>
+                  <strong>{r.title}</strong>
+                  <span>{r.short}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <aside class="content-aside" aria-label="Services navigation">
+          <div class="aside-card">
+            <h3>{isCategory ? 'In this service' : 'Related in ' + category.title}</h3>
+            <ul>
+              {isCategory ? (
+                <>
+                  <li><a href={`/services/${category.slug}/`} aria-current="page">{category.title} overview</a></li>
+                  {children.map((c) => (
+                    <li><a href={`/services/${c.slug}/`}>{c.title}</a></li>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <li><a href={`/services/${category.slug}/`}>{category.title} overview</a></li>
+                  {siblings.map((c) => (
+                    <li><a href={`/services/${c.slug}/`}>{c.title}</a></li>
+                  ))}
+                </>
+              )}
+            </ul>
+          </div>
+          <div class="aside-card">
+            <h3>All primary services</h3>
+            <ul>
+              {categoryServices.map((c) => (
+                <li><a href={`/services/${c.slug}/`}>{c.title}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="aside-card aside-cta">
+            <h3>Start a project</h3>
+            <p>Share your requirement and get a practical approach and estimate.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Discuss Your Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title={`Ready to start your ${s.title.toLowerCase()} project?`} />
+</BaseLayout>

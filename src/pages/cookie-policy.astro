@@ -1,0 +1,58 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Cookie Policy"
+  h1="Cookie Policy"
+  description="Cookie Policy for the Brothers Entertainment website. No analytics, advertising or tracking cookies are used."
+  path="/cookie-policy/"
+  intro="This policy explains how cookies, local storage and similar technologies are used on the Brothers Entertainment website."
+>
+  <h2>1. What cookies are</h2>
+  <p>
+    Cookies are small text files placed on your device by a website. They can be used to remember settings, analyse
+    traffic or track users across websites. Similar technologies include local storage and session storage in your
+    browser.
+  </p>
+
+  <h2>2. What this website uses</h2>
+  <p><strong>This website does not set any cookies and does not use browser local storage or session storage.</strong></p>
+  <ul>
+    <li>No advertising or tracking cookies.</li>
+    <li>No analytics cookies or analytics scripts.</li>
+    <li>No social media pixels or embedded social feeds.</li>
+    <li>No embedded videos or maps that set third-party cookies on page load.</li>
+  </ul>
+  <p>
+    The project brief composer on the Contact Us page keeps your entries only in the page itself while it is open. They
+    are not saved in the browser and are lost when you leave the page.
+  </p>
+
+  <h2>3. Why there is no cookie banner</h2>
+  <p>
+    Because the website does not use non-essential cookies or similar tracking technologies, a cookie consent banner is
+    not required and none is shown. If we ever add a feature that needs consent, we will add working consent controls
+    before that feature loads.
+  </p>
+
+  <h2>4. Third-party services</h2>
+  <p>
+    The website is served by GitHub Pages. As a hosting provider, GitHub may process technical request information
+    needed to deliver pages, as described in the <a href="/privacy-policy/">Privacy Policy</a>. Opening a Google Maps
+    link from the Contact Us page takes you to Google’s website, where Google’s own cookie policy applies.
+  </p>
+
+  <h2>5. Managing cookies in your browser</h2>
+  <p>
+    You can view, block or delete cookies in your browser settings. This will not affect how this website works, because
+    the website does not rely on cookies.
+  </p>
+
+  <h2>6. Changes and contact</h2>
+  <p>
+    If our use of cookies changes, this page will be updated with a new date. Questions can be sent to
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</PolicyLayout>

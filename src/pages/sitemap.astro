@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { categoryServices, servicesInCategory } from '../data/services';
+import { portfolioCategories, projects } from '../data/projects';
+import { policyLinks } from '../data/site';
+import type { CategorySlug } from '../data/services';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Sitemap', href: '/sitemap/' },
+];
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'HTML Sitemap — All Pages | Brothers Entertainment',
+    description: 'A complete list of every public page on the Brothers Entertainment website, grouped by category.',
+    path: '/sitemap/',
+  }),
+];
+const projectPages = projects.filter((p) => p.page);
+---
+
+<BaseLayout
+  title="HTML Sitemap — All Pages"
+  description="Complete HTML sitemap of the Brothers Entertainment website: core pages, services, portfolio categories, project pages and policies."
+  path="/sitemap/"
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Sitemap</span>
+          <h1>Every page on this website.</h1>
+          <p class="lead">
+            A complete, human-friendly list of all public pages on brothersentertainment.in, grouped by section. The
+            machine-readable version is available at <a href="/sitemap.xml">/sitemap.xml</a>.
+          </p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Find a page quickly</strong>
+          Use your browser’s find function (Ctrl+F or Cmd+F) to search this page by service or project name.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sitemap-grid">
+        <div class="sitemap-col">
+          <h2>Main Pages</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about-us/">About Us</a></li>
+            <li><a href="/services/">Services Overview</a></li>
+            <li><a href="/portfolio/">Portfolio</a></li>
+            <li><a href="/clients/">Clients &amp; Project Experience</a></li>
+            <li><a href="/our-process/">Our Process</a></li>
+            <li><a href="/faq/">Frequently Asked Questions</a></li>
+            <li><a href="/contact-us/">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="sitemap-col">
+          <h2>Portfolio Categories</h2>
+          <ul>
+            {portfolioCategories.map((c) => (
+              <li><a href={`/portfolio/${c.slug}/`}>Portfolio — {c.label}</a></li>
+            ))}
+          </ul>
+          <h2 style="margin-top:1.8rem">Project Pages</h2>
+          <ul>
+            {projectPages.map((p) => (
+              <li><a href={`/portfolio/work/${p.slug}/`}>{p.title}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sitemap-col">
+          <h2>Policies &amp; Information</h2>
+          <ul>
+            {policyLinks.filter((p) => p.href !== '/sitemap/').map((p) => (
+              <li><a href={p.href}>{p.label}</a></li>
+            ))}
+            <li><a href="/sitemap/">HTML Sitemap</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        {categoryServices.map((cat) => (
+          <div class="sitemap-col">
+            <h2>{cat.title}</h2>
+            <ul>
+              <li><a href={`/services/${cat.slug}/`}>{cat.title} overview</a></li>
+            </ul>
+            <ul class="sitemap-sub">
+              {servicesInCategory(cat.slug as CategorySlug).map((s) => (
+                <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import CTABand from '../../../components/CTABand.astro';
+import { projects, categoryLabel, getProject } from '../../../data/projects';
+import { allServices } from '../../../data/services';
+import { breadcrumbSchema, webPageSchema, imageObjectSchema, abs } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.page)
+    .map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props;
+const path = `/portfolio/work/${p.slug}/`;
+const img = p.image!;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Portfolio', href: '/portfolio/' },
+  { name: categoryLabel(p.categories[0]), href: `/portfolio/${p.categories[0]}/` },
+  { name: p.client, href: path },
+];
+
+const related = projects
+  .filter((x) => x.slug !== p.slug && x.categories.some((c) => p.categories.includes(c)))
+  .slice(0, 3);
+
+// map category to the relevant service pages
+const serviceMap: Record<string, string> = {
+  films: 'advertising-films',
+  'corporate-films': 'corporate-films',
+  documentaries: 'documentary-films',
+  events: 'event-design-execution',
+  'live-streaming': 'live-streaming',
+  animation: 'animation',
+  photography: 'product-photography',
+  'digital-marketing': 'digital-marketing',
+};
+const relatedServices = Array.from(new Set(p.categories.map((c) => serviceMap[c])))
+  .map((slug) => allServices.find((s) => s.slug === slug))
+  .filter(Boolean);
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({ title: p.title, description: p.summary, path, type: 'Article' }),
+  imageObjectSchema({ url: img, caption: p.imageAlt || p.title, width: 1200, height: 750 }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: p.title,
+    description: p.summary,
+    image: abs(img),
+    creator: { '@id': 'https://brothersentertainment.in/#organization' },
+    about: p.client,
+  },
+];
+---
+
+<BaseLayout title={`${p.title} | Portfolio`} description={p.summary} path={path} image={img} imageAlt={p.imageAlt} type="article" jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Project · {categoryLabel(p.categories[0])}</span>
+          <h1 style="font-size:clamp(2rem,4.2vw,3.4rem)">{p.title}</h1>
+          <p class="lead">{p.summary}</p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Organisation</strong>
+          {p.client}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <figure class="media-figure media-figure--wide" style="margin-bottom:2rem">
+            <img src={img} alt={p.imageAlt} width="1200" height="750" fetchpriority="high" decoding="async" />
+          </figure>
+          <p class="figure-caption" style="margin-top:-1.2rem;margin-bottom:2rem">
+            Original photograph from the Brothers Entertainment company profile.
+          </p>
+
+          <div class="content-block" style="margin-top:0;padding-top:0;border-top:0">
+            <h2>About the project</h2>
+            <div class="prose">
+              <p class="lead">{p.detail}</p>
+              <p>
+                This page records the assignment as documented in the company profile. Project scope, deliverables and
+                outcomes vary with each engagement. To discuss a similar project, share your brief with the team.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>Services involved</h2>
+            <div class="related-grid">
+              {relatedServices.map((s) => (
+                s && (
+                  <a class="related-link" href={`/services/${s.slug}/`}>
+                    <strong>{s.title}</strong>
+                    <span>{s.short}</span>
+                  </a>
+                )
+              ))}
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>Categories</h2>
+            <div class="showcase-caps" style="margin-bottom:0">
+              {p.categories.map((c) => (
+                <a href={`/portfolio/${c}/`} class="tag tag--neutral" style="font-size:0.78rem;padding:0.4rem 0.75rem">{categoryLabel(c)}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <aside class="content-aside">
+          <div class="aside-card">
+            <h3>Project facts</h3>
+            <div class="fact-list">
+              <div>
+                <span class="fact-label">Organisation</span>
+                <span class="fact-value">{p.client}</span>
+              </div>
+              <div>
+                <span class="fact-label">Work type</span>
+                <span class="fact-value">{p.categories.map((c) => categoryLabel(c)).join(', ')}</span>
+              </div>
+              <div>
+                <span class="fact-label">Source</span>
+                <span class="fact-value">Brothers Entertainment company profile</span>
+              </div>
+            </div>
+          </div>
+          <div class="aside-card aside-cta">
+            <h3>Plan a similar project</h3>
+            <p>Tell us about your organisation, audience and timeline.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Discuss Your Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Related work</span>
+          <h2>More project experience.</h2>
+        </div>
+        <div class="portfolio-grid">
+          {related.map((r) => <ProjectCard project={r} />)}
+        </div>
+        <div class="btn-row" style="margin-top:2rem">
+          <a class="btn btn--outline" href="/portfolio/">View complete portfolio</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTABand />
+</BaseLayout>

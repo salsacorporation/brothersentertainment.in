@@ -1,0 +1,64 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Accessibility Statement"
+  h1="Accessibility Statement"
+  description="Accessibility statement for the Brothers Entertainment website. The accessibility features built into this site and how to report a difficulty."
+  path="/accessibility-statement/"
+  intro="We want everyone to be able to use this website. This statement describes the accessibility features of https://brothersentertainment.in and how to tell us about a problem."
+>
+  <h2>1. Our commitment</h2>
+  <p>
+    Brothers Entertainment is committed to making its website usable for visitors with different abilities, devices and
+    assistive technologies. Accessibility has been considered during design and development.
+  </p>
+
+  <h2>2. Accessibility features on this website</h2>
+  <ul>
+    <li>Semantic HTML landmarks — header, navigation, main content, sections and footer — with a consistent heading order.</li>
+    <li>A “Skip to main content” link at the top of every page for keyboard and screen reader users.</li>
+    <li>Full keyboard navigation for menus, dropdowns, mobile navigation, accordions, filters, tabs and the image viewer.</li>
+    <li>Visible keyboard focus outlines on links, buttons, form fields and controls.</li>
+    <li>Mobile menu that traps focus while open, closes with the Escape key and returns focus to the menu button.</li>
+    <li>Image viewer that supports Escape to close and the left and right arrow keys to move between images, with a visible close button and focus return.</li>
+    <li>Descriptive alternative text for meaningful images, and decorative elements hidden from assistive technology.</li>
+    <li>Form fields with proper labels, helper text and error messages that are announced to screen readers.</li>
+    <li>Colour combinations chosen for readable contrast, with text that scales when the page is zoomed.</li>
+    <li>Responsive layout that works at 320px wide and up, and at 200% browser zoom.</li>
+    <li>Support for the “reduce motion” setting: animations and transitions are minimised when your device requests it.</li>
+    <li>Content remains readable and all links work even when JavaScript is turned off; portfolio filtering and the image viewer are progressive enhancements.</li>
+    <li>The document language is declared as English (India).</li>
+  </ul>
+
+  <h2>3. Known limitations</h2>
+  <p>
+    We have tested the website on common browsers and screen sizes. Some older browsers or assistive technologies may
+    not support every visual enhancement. The image viewer and portfolio filters need JavaScript; without it, all
+    projects are listed in full and remain accessible. Certain project photographs come from the original company
+    profile, and their resolution is limited by the source material.
+  </p>
+
+  <h2>4. Compliance status</h2>
+  <p>
+    We have designed this website to follow WCAG 2.2 Level AA practices and have reviewed it with automated checks and
+    manual keyboard testing. This statement does not claim formal WCAG certification or complete compliance, and we
+    continue to improve accessibility where issues are found.
+  </p>
+
+  <h2>5. Feedback and contact</h2>
+  <p>
+    If you have difficulty using any part of this website, or need information in another format, please contact us:
+  </p>
+  <ul>
+    <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li>Phone: <a href={`tel:${site.phoneRaw}`}>{site.phoneDisplay}</a></li>
+    <li>Post: {site.offices[0].lines.join(', ')}</li>
+  </ul>
+  <p>
+    Please tell us the page and the task you were trying to complete. We will aim to reply within a reasonable time and
+    provide the information you need, or fix the issue where we can.
+  </p>
+</PolicyLayout>

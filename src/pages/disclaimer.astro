@@ -1,0 +1,61 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Disclaimer"
+  h1="Disclaimer"
+  description="Disclaimer for the Brothers Entertainment website: general information, portfolio representations, third-party trademarks and external links."
+  path="/disclaimer/"
+  intro="This disclaimer explains the limits of the information published on the Brothers Entertainment website."
+>
+  <h2>1. General information</h2>
+  <p>
+    The content on this website is provided for general information about Brothers Entertainment and its services. It
+    is written in good faith and kept as accurate as reasonably possible, but it is not professional, legal or financial
+    advice, and it is not a binding offer.
+  </p>
+
+  <h2>2. Portfolio representations</h2>
+  <p>
+    Portfolio entries are taken from the Brothers Entertainment company profile. They describe the assignment as
+    documented at the time of publication. They do not promise that a similar project will have the same scope, budget,
+    schedule or outcome.
+  </p>
+
+  <h2>3. Project-specific outcomes</h2>
+  <p>
+    The result of any film, event, campaign or product project depends on its brief, resources, audience and many
+    practical factors. We do not guarantee specific commercial, marketing, attendance or financial outcomes through the
+    general descriptions on this website. Scope and deliverables for any project are agreed in writing before work
+    begins.
+  </p>
+
+  <h2>4. External websites</h2>
+  <p>
+    Links to external websites, such as Google Maps directions, are provided for convenience. We do not control those
+    websites and are not responsible for their content, accuracy, security or availability.
+  </p>
+
+  <h2>5. Third-party trademarks</h2>
+  <p>
+    Organisation names, campaign names, product names and brands mentioned on this website are the property of their
+    respective owners. They are used only to describe documented project experience. Their appearance does not imply
+    any endorsement, sponsorship, partnership or official affiliation unless expressly stated.
+  </p>
+
+  <h2>6. No implied endorsements</h2>
+  <p>
+    References to organisations, government programmes or events describe work carried out as a vendor or production
+    partner. They do not represent the organisation as a client endorsing Brothers Entertainment, and they do not imply
+    any official status with a government body.
+  </p>
+
+  <h2>7. Information updates</h2>
+  <p>
+    Services, project details and contact information may change over time. We may update this website without notice.
+    If you rely on specific information, please confirm it with us directly by email at
+    <a href={`mailto:${site.email}`}>{site.email}</a> or by phone on {site.phoneDisplay}.
+  </p>
+</PolicyLayout>

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { projects, portfolioCategories, categoryLabel } from '../../data/projects';
+import { breadcrumbSchema, webPageSchema, abs } from '../../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Portfolio', href: '/portfolio/' },
+];
+
+const filters: { slug: string; label: string }[] = [
+  { slug: 'all', label: 'All Work' },
+  { slug: 'films', label: 'Films' },
+  { slug: 'corporate-films', label: 'Corporate Films' },
+  { slug: 'documentaries', label: 'Documentaries' },
+  { slug: 'events', label: 'Events' },
+  { slug: 'live-streaming', label: 'Live Streaming' },
+  { slug: 'animation', label: 'Animation' },
+  { slug: 'photography', label: 'Photography' },
+  { slug: 'digital-marketing', label: 'Digital Marketing' },
+];
+const countFor = (slug: string) =>
+  slug === 'all' ? projects.length : projects.filter((p) => p.categories.includes(slug as any)).length;
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'Portfolio — Film, Event, Animation & Photography Projects',
+    description: 'The portfolio of Brothers Entertainment: films, corporate films, documentaries, events, live streaming, animation, photography and digital marketing projects.',
+    path: '/portfolio/',
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Brothers Entertainment Portfolio',
+    url: abs('/portfolio/'),
+    hasPart: projects.map((p) => ({
+      '@type': 'CreativeWork',
+      name: p.title,
+      description: p.summary,
+      ...(p.image ? { image: abs(p.image) } : {}),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Portfolio — Films, Events, Animation & Photography Projects"
+  description="Explore the work of Brothers Entertainment across film production, corporate films, documentaries, event management, live streaming, animation, photography and digital marketing."
+  path="/portfolio/"
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h1>Work that tells the story.</h1>
+          <p class="lead">
+            Films, events, streams, animation, photography and digital campaigns delivered for institutions, campaigns
+            and product brands. Every project below is drawn from the Brothers Entertainment company profile.
+          </p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>{projects.length} documented projects</strong>
+          Filter by category, or search by project or organisation. Projects with an original photograph can be opened
+          in a larger view.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" data-portfolio>
+      <p class="no-js-note">
+        Filtering and the image viewer need JavaScript. Without it, every project below is still listed in full and all
+        links work normally.
+      </p>
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        {filters.map((f, i) => (
+          <button class="filter-btn" type="button" data-filter={f.slug} data-filter-label={f.label} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.label}
+            <span class="filter-count">{countFor(f.slug)}</span>
+          </button>
+        ))}
+      </div>
+      <div class="form-grid" style="grid-template-columns:minmax(0,1fr);max-width:420px;margin-bottom:1rem">
+        <div class="field">
+          <label for="portfolio-search">Search projects</label>
+          <input id="portfolio-search" type="search" data-portfolio-search placeholder="Search by project, organisation or service" autocomplete="off" />
+        </div>
+      </div>
+      <p class="filter-status" data-filter-status role="status" aria-live="polite"></p>
+
+      <div class="portfolio-grid">
+        {projects.map((p) => (
+          <ProjectCard project={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Browse by category</span>
+        <h2>Explore the portfolio by service area.</h2>
+      </div>
+      <div class="related-grid related-grid--3">
+        {portfolioCategories.map((c) => (
+          <a class="related-link" href={`/portfolio/${c.slug}/`}>
+            <strong>{c.label}</strong>
+            <span>{c.intro}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Want work like this for your organisation?" text="Tell us about your film, event, campaign or product. We will suggest a practical way to produce it." />
+</BaseLayout>

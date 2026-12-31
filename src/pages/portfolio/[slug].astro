@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import { portfolioCategories, projectsByCategory } from '../../data/projects';
+import { breadcrumbSchema, webPageSchema, abs } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return portfolioCategories.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { cat },
+  }));
+}
+
+const { cat } = Astro.props;
+const list = projectsByCategory(cat.slug);
+const path = `/portfolio/${cat.slug}/`;
+const others = portfolioCategories.filter((c) => c.slug !== cat.slug);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Portfolio', href: '/portfolio/' },
+  { name: cat.label, href: path },
+];
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({ title: cat.title, description: cat.intro, path }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: cat.title,
+    url: abs(path),
+    hasPart: list.map((p) => ({
+      '@type': 'CreativeWork',
+      name: p.title,
+      description: p.summary,
+      ...(p.image ? { image: abs(p.image) } : {}),
+    })),
+  },
+];
+---
+
+<BaseLayout title={`${cat.title} | Portfolio`} description={`${cat.intro} Documented projects from Brothers Entertainment.`} path={path} jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Portfolio · {cat.label}</span>
+          <h1>{cat.title}</h1>
+          <p class="lead">{cat.intro}</p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>{list.length} {list.length === 1 ? 'project' : 'projects'} in this category</strong>
+          Every entry is taken from the official company profile. Projects with an original photograph open in a larger
+          view when clicked.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="portfolio-grid">
+        {list.map((p) => <ProjectCard project={p} />)}
+      </div>
+      <div class="btn-row" style="margin-top:2.2rem">
+        <a class="btn btn--outline" href="/portfolio/">← View all work</a>
+        <a class="btn" href="/contact-us/">Discuss a project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">More portfolio</span>
+        <h2>Browse other categories.</h2>
+      </div>
+      <div class="related-grid related-grid--3">
+        {others.map((c) => (
+          <a class="related-link" href={`/portfolio/${c.slug}/`}>
+            <strong>{c.label}</strong>
+            <span>{c.intro}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

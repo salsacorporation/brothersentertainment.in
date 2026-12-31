@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABand from '../components/CTABand.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About Us', href: '/about-us/' },
+];
+
+const values = [
+  { title: 'Attention to detail', text: 'Details are something we value. The small elements of a film or an event are planned with the same care as the big ones.' },
+  { title: 'Practical thinking', text: 'Creative ideas are shaped around real budgets, real timelines and real audiences, so they can actually be delivered.' },
+  { title: 'Professionalism', text: 'Clear communication, organised production and a calm, reliable presence on set and on event day.' },
+  { title: 'Story first', text: 'Every film and event starts with a story worth telling. The production exists to serve that story.' },
+  { title: 'Client focus', text: 'The client’s goals, vision, budget and demands stay at the centre of every decision.' },
+  { title: 'Trust', text: 'We take responsibility for every major and minor element of a project, so our clients can rely on us.' },
+];
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'About Brothers Entertainment — Production & Event Management Company',
+    description: 'About Brothers Entertainment: a creative production and event management company with more than ten years of expertise, based in Gurugram and Lucknow.',
+    path: '/about-us/',
+    type: 'AboutPage',
+  }),
+];
+---
+
+<BaseLayout
+  title="About Us — Production & Event Management Company"
+  description="Learn about Brothers Entertainment, a creative production and event management company with more than ten years of expertise in films, events, branding and promotions."
+  path="/about-us/"
+  image="/images/general/hero-cinema.jpg"
+  imageAlt="A camera operator filming a scene on location with production lighting."
+  jsonLd={ld}
+>
+  <section class="page-hero page-hero--image" style="--hero-img: url('/images/general/hero-cinema.jpg')">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">About Us</span>
+          <h1>We turn ideas into films, events and experiences.</h1>
+          <p class="lead">
+            Brothers Entertainment is a production and event management company with more than ten years of expertise.
+            We raise the bar in video production and event management, and we treat every brief as a story worth
+            telling well.
+          </p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Gurugram · Lucknow</strong>
+          Corporate and registered offices, with projects delivered at client locations across India.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <div class="content-block" style="margin-top:0;padding-top:0;border-top:0">
+            <span class="eyebrow">Who we are</span>
+            <h2>A creative production and event management company.</h2>
+            <div class="prose">
+              <p class="lead">
+                Brothers Entertainment is a production and event management company with over ten years of expertise.
+                We have deep experience planning and promoting festivals and events, and producing films that carry a
+                clear message.
+              </p>
+              <p>
+                Our team recognises that a well-executed event or film can support an organisation’s strategic vision,
+                fit into a company’s marketing plan, or build networks and client loyalty. That is why every project
+                starts with the purpose, not with the equipment.
+              </p>
+              <p>
+                Details are something we value. We commit to seeing each project through from start to finish, always
+                keeping the goals, vision, budget and demands of our clients in mind.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">What we do</span>
+            <h2>Four services, one integrated team.</h2>
+            <div class="overview-grid">
+              <div class="card" style="padding:1.3rem 1.35rem">
+                <h3>Films &amp; Production</h3>
+                <p style="color:var(--muted);font-size:0.94rem">Ad films, corporate films, documentary films, short films, music videos, 2D and 3D animation, stop motion and still photography.</p>
+                <a class="link-arrow" href="/services/film-production/">Film production</a>
+              </div>
+              <div class="card" style="padding:1.3rem 1.35rem">
+                <h3>Event Management</h3>
+                <p style="color:var(--muted);font-size:0.94rem">Event design, planning, stage and backdrop fabrication, exhibition stalls, execution and live streaming.</p>
+                <a class="link-arrow" href="/services/event-management/">Event management</a>
+              </div>
+              <div class="card" style="padding:1.3rem 1.35rem">
+                <h3>Branding &amp; Marketing</h3>
+                <p style="color:var(--muted);font-size:0.94rem">Brand identity, campaign visuals, websites, e-commerce development and digital marketing.</p>
+                <a class="link-arrow" href="/services/branding-marketing/">Branding &amp; marketing</a>
+              </div>
+              <div class="card" style="padding:1.3rem 1.35rem">
+                <h3>Product Launches &amp; Promotions</h3>
+                <p style="color:var(--muted);font-size:0.94rem">Product photography, product videos, model shoots, 2D/3D product animation and launch events.</p>
+                <a class="link-arrow" href="/services/product-launch-promotions/">Product launches</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">Our story</span>
+            <h2>Built on storytelling and on-ground experience.</h2>
+            <div class="prose">
+              <p>
+                Brothers Entertainment grew from a simple belief: storytelling is an art that can be learned and
+                mastered, and focused content with strong visuals makes work memorable. Over more than ten years, the
+                team has produced films for national campaigns and institutions, and delivered complete events from
+                stage design to final wrap-up.
+              </p>
+              <p>
+                The work has included campaign films such as the Namaste India Independence Day campaign, social films
+                such as “Let’s Get Gudiya into School” for Save the Children Foundation, corporate and institutional
+                films for organisations such as IFFCO and the International Cooperative Alliance, and complete event
+                executions for Rural Voice, IIMCAA and the Dhauladhar Festival.
+              </p>
+              <p>
+                Today the team works across film production, event management, branding and product promotions, from
+                offices in Gurugram and Lucknow.
+              </p>
+            </div>
+            <div class="btn-row" style="margin-top:1.4rem">
+              <a class="btn btn--outline btn--sm" href="/portfolio/">Explore our work</a>
+              <a class="link-arrow" href="/clients/">Organisations featured in our work</a>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">Creative philosophy</span>
+            <h2>Focused content. Strong visuals. Clear execution.</h2>
+            <div class="prose">
+              <p>
+                The best creative work is rarely the most complicated. Our approach is to find the clearest idea,
+                present it with strong visuals and support it with disciplined production. Whether the format is a
+                thirty-second film, a full documentary or a two-day conference, the same principle applies.
+              </p>
+              <p>
+                Live action, animation, 2D or 3D, stop motion or still photography — the format is chosen to suit the
+                story. If we can dream it, we can create it, and we bring the practical planning needed to make it real.
+              </p>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">Expertise</span>
+            <h2>Production and event expertise, end to end.</h2>
+            <div class="split" style="gap:2rem;align-items:start">
+              <div>
+                <h3>Production expertise</h3>
+                <ul class="check-list">
+                  <li>Concept development, scripting and storyboarding</li>
+                  <li>Live-action filming on location and on set</li>
+                  <li>Advertising, corporate, documentary, short and music films</li>
+                  <li>2D animation, 3D animation and stop-motion production</li>
+                  <li>Editing, colour, sound post-production, graphics and titles</li>
+                  <li>Subject films and technical explainer films</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Event management expertise</h3>
+                <ul class="check-list">
+                  <li>Event conceptualisation, design and theming</li>
+                  <li>Stage, backdrop and exhibition stall design and fabrication</li>
+                  <li>Planning, vendor coordination and on-ground execution</li>
+                  <li>Conferences, summits, festivals, launches and alumni events</li>
+                  <li>Audiovisual production and screen content</li>
+                  <li>Multi-camera live streaming and event documentation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">Vision &amp; Mission</span>
+            <div class="grid grid-2" style="margin-top:0.5rem">
+              <div class="card card--plain" style="padding:clamp(1.3rem,2.4vw,1.9rem)">
+                <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">Our Vision</h2>
+                <p style="color:var(--muted);margin:0">
+                  To become one of the best event management and production teams in the world, applying the most
+                  effective principles and practices. Formal education, training, competence, experience,
+                  professionalism and a joyful temperament of each team member come together to provide the finest
+                  service to every client. We aim to make every event and film full of wonders and experiences, with a
+                  one-of-a-kind programme that stays in our clients’ memories for a lifetime.
+                </p>
+              </div>
+              <div class="card card--plain" style="padding:clamp(1.3rem,2.4vw,1.9rem)">
+                <h2 style="font-size:clamp(1.5rem,2.4vw,1.9rem)">Our Mission</h2>
+                <p style="color:var(--muted);margin:0">
+                  To deliver the best services at inexpensive, practical and acceptable rates for any type of client,
+                  meeting or exceeding service expectations. Event production includes every major and minor detail
+                  that turns an occasion into a true experience. Our clients can sit back, trust us, and let the team
+                  take care of every element of their special project.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">Core values</span>
+            <h2>What we hold to on every project.</h2>
+            <div class="feature-grid" style="margin-top:1.4rem">
+              {values.map((v) => (
+                <div class="feature">
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="content-block">
+            <span class="eyebrow">How we work with clients</span>
+            <h2>A clear approach to every requirement.</h2>
+            <div class="prose">
+              <p>
+                We begin by listening. A requirement is discussed in detail — the purpose, the audience, the message,
+                the schedule and the budget — before any creative or production decision is made. Where a brief is
+                still at an early stage, we help shape it into a clear scope.
+              </p>
+              <p>
+                Planning and coordination follow. The team prepares a schedule, assigns responsibilities and keeps the
+                client informed at each stage. Attention to detail is built into the process: shot lists, cue sheets,
+                checklists and reviews are used so that nothing important is left to chance.
+              </p>
+              <p>
+                On the day of a shoot or an event, the plan is executed calmly and adapted where needed. After delivery,
+                we review the outcome with the client and remain available for follow-up formats and files.
+              </p>
+            </div>
+            <div class="btn-row" style="margin-top:1.4rem">
+              <a class="link-arrow" href="/our-process/">See our full process</a>
+              <a class="link-arrow" href="/services/">Explore our services</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="content-aside">
+          <div class="aside-card">
+            <h3>Office presence</h3>
+            <div class="fact-list">
+              {site.offices.map((o) => (
+                <div>
+                  <span class="fact-label">{o.label}</span>
+                  <span class="fact-value" style="font-weight:500;font-size:0.9rem;line-height:1.5">{o.lines.join(', ')}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="aside-card">
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="/services/">Services overview</a></li>
+              <li><a href="/portfolio/">Portfolio</a></li>
+              <li><a href="/clients/">Clients &amp; experience</a></li>
+              <li><a href="/our-process/">Our process</a></li>
+              <li><a href="/faq/">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="aside-card aside-cta">
+            <h3>Work with us</h3>
+            <p>Share your film, event or campaign requirement with our team.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Discuss Your Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Let’s create something worth remembering." />
+</BaseLayout>

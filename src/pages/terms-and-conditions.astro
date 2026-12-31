@@ -1,0 +1,103 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Terms and Conditions"
+  h1="Terms and Conditions"
+  description="Terms and Conditions for using the Brothers Entertainment website, its content and service enquiry information."
+  path="/terms-and-conditions/"
+  intro="These terms govern your use of the Brothers Entertainment website. By using the website, you agree to them."
+>
+  <h2>1. Website use</h2>
+  <p>
+    This website is owned and operated by Brothers Entertainment. It provides general information about the company, its
+    services and its documented project experience. You may browse the website and use its pages for lawful purposes
+    only.
+  </p>
+
+  <h2>2. Scope of information</h2>
+  <p>
+    The content on this website describes our services in general terms. It is not an offer, a binding quotation or a
+    contract. Service descriptions, workflows, deliverables and examples are indicative and may vary between projects.
+    Any work we undertake is governed by a separate written proposal, agreement or purchase order agreed with you.
+  </p>
+
+  <h2>3. Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>use the website in any way that breaks applicable law;</li>
+    <li>attempt to gain unauthorised access to the website, its hosting or any related system;</li>
+    <li>copy, scrape or republish substantial parts of the website without written permission;</li>
+    <li>use the website to transmit malware or harmful code; or</li>
+    <li>misrepresent your identity when contacting us.</li>
+  </ul>
+
+  <h2>4. Intellectual property</h2>
+  <p>
+    The website design, text, layout, graphics, logo and original photographs on this website are the property of
+    Brothers Entertainment or are used with permission, and are protected by applicable copyright and trademark law. The
+    Brothers Entertainment name and logo belong to Brothers Entertainment. You may not use them without prior written
+    permission.
+  </p>
+
+  <h2>5. Portfolio and project material</h2>
+  <p>
+    Project names, organisation names and photographs on this website are shown to describe documented work. They do
+    not grant you any right to use those names, logos, footage or images. Client-owned brands and project assets remain
+    the property of their respective owners. See our <a href="/copyright-policy/">Copyright Policy</a> for details.
+  </p>
+
+  <h2>6. Service enquiries and project agreements</h2>
+  <p>
+    Sending an enquiry through the website, email or telephone does not create a binding contract. A project starts only
+    when both parties agree a written proposal or agreement covering scope, deliverables, schedule, fees and payment
+    terms. The specific terms of that agreement apply to the project.
+  </p>
+
+  <h2>7. Estimates and proposals</h2>
+  <p>
+    Estimates are prepared from the scope shared with us and remain valid for the period stated in the proposal. Changes
+    to scope, schedule, locations, cast, event size or deliverables may require an updated estimate. We do not publish
+    fixed prices on this website.
+  </p>
+
+  <h2>8. External links</h2>
+  <p>
+    The website may link to third-party pages such as Google Maps. We provide these links for convenience and are not
+    responsible for the content, availability or practices of external sites.
+  </p>
+
+  <h2>9. Website availability</h2>
+  <p>
+    We aim to keep the website available and accurate, but we do not guarantee uninterrupted access or that it will be
+    error-free. The website may be changed, updated or unavailable at times without notice.
+  </p>
+
+  <h2>10. Limitation of liability</h2>
+  <p>
+    The website and its content are provided on an “as available” basis. To the extent permitted by applicable law, we
+    are not liable for indirect or consequential loss arising from the use of, or inability to use, this website or
+    reliance on its general information. Nothing in these terms limits liability that cannot be limited under
+    applicable law.
+  </p>
+
+  <h2>11. Changes to these terms</h2>
+  <p>
+    We may update these terms from time to time. The current version is always published on this page with the date of
+    the last update.
+  </p>
+
+  <h2>12. Applicable law</h2>
+  <p>
+    These terms are governed by the laws of India. Disputes relating to the website are subject to the jurisdiction of
+    the competent courts in India, without excluding any mandatory legal protections available to you.
+  </p>
+
+  <h2>13. Contact details</h2>
+  <p>
+    Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}.
+    Postal address: {site.offices[0].lines.join(', ')}.
+  </p>
+</PolicyLayout>

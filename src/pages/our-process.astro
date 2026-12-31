@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABand from '../components/CTABand.astro';
+import { generalProcess, processTracks } from '../data/process';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Our Process', href: '/our-process/' },
+];
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'Our Process — How Brothers Entertainment Delivers Projects',
+    description: 'The working process of Brothers Entertainment for film production, event management, digital marketing, product photography, animation and live streaming.',
+    path: '/our-process/',
+  }),
+];
+---
+
+<BaseLayout
+  title="Our Process — From Brief to Delivery"
+  description="See how Brothers Entertainment plans and delivers film, event, digital marketing, animation, product photography and live streaming projects, from the first brief to final delivery."
+  path="/our-process/"
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Our Process</span>
+          <h1>A clear path from first brief to final delivery.</h1>
+          <p class="lead">
+            Every project follows a well-defined working method. The stages below explain how Brothers Entertainment
+            plans and delivers work, and how each type of project adapts the same process to its own needs.
+          </p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>One method, adapted to each project</strong>
+          The steps, sequence and depth vary with scope. Nothing here is a fixed contractual commitment; each project
+          is governed by its own written proposal.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split" style="align-items:start">
+        <div data-reveal>
+          <span class="eyebrow">The general workflow</span>
+          <h2>Six stages that keep every project on track.</h2>
+          <p class="lead">
+            From the first conversation to the final files, each stage has a clear purpose and a clear output. Clients
+            are kept informed and asked for approval at the points where it matters.
+          </p>
+          <figure class="media-figure media-figure--wide" style="margin-top:1.8rem;aspect-ratio:16/10">
+            <img src="/images/services/film-set.jpg" alt="A film crew planning a shot on a bright production set with a cinema camera and lighting." width="1392" height="752" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+        <ol class="timeline" data-reveal-group>
+          {generalProcess.map((step, i) => (
+            <li class="timeline-step" data-reveal>
+              <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="timeline-body">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container" data-process>
+      <div class="section-head">
+        <span class="eyebrow">Process by project type</span>
+        <h2>How the process adapts to each service.</h2>
+        <p>Choose a project type to see its typical stages. Use the arrow keys or click to switch between tracks.</p>
+      </div>
+      <div class="process-tabs" role="tablist" aria-label="Project type">
+        {processTracks.map((t, i) => (
+          <button
+            class="filter-btn"
+            type="button"
+            role="tab"
+            id={`tab-${t.slug}`}
+            data-process-tab={t.slug}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${t.slug}`}
+            tabindex={i === 0 ? '0' : '-1'}
+          >
+            {t.title}
+          </button>
+        ))}
+      </div>
+      {processTracks.map((t, i) => (
+        <div
+          class="process-panel card"
+          id={`panel-${t.slug}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${t.slug}`}
+          data-process-panel={t.slug}
+          hidden={i !== 0}
+          style="padding:clamp(1.4rem,3vw,2.4rem)"
+        >
+          <div class="split" style="gap:2.5rem;align-items:start">
+            <div>
+              <h3 style="font-size:clamp(1.5rem,2.4vw,2rem)">{t.title}</h3>
+              <p style="color:var(--muted)">{t.intro}</p>
+              <p style="font-size:0.9rem;color:var(--muted)">
+                The steps shown are typical for this type of project. Some projects combine stages or add specialist
+                steps such as permissions, fabrication or platform approval.
+              </p>
+              <div class="btn-row" style="margin-top:1.2rem">
+                <a class="btn btn--outline btn--sm" href="/contact-us/">Discuss a project</a>
+              </div>
+            </div>
+            <ol class="timeline timeline--compact">
+              {t.steps.map((s, j) => (
+                <li class="timeline-step">
+                  <span class="timeline-num">{String(j + 1).padStart(2, '0')}</span>
+                  <div class="timeline-body">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Working principles</span>
+        <h2>What stays the same on every project.</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Clear scope before work begins</h3>
+          <p>Every project starts with a written understanding of what will be delivered, when and at what cost, so there are no surprises later.</p>
+        </div>
+        <div class="feature">
+          <h3>Approval at key stages</h3>
+          <p>Concept, script, storyboard, animatic, edit and design are shared for approval at the relevant stage before the next step begins.</p>
+        </div>
+        <div class="feature">
+          <h3>One point of contact</h3>
+          <p>A single coordinator keeps you updated, collects feedback and keeps the production team aligned with your decisions.</p>
+        </div>
+        <div class="feature">
+          <h3>Practical scheduling</h3>
+          <p>Schedules are built around realistic dependencies — permissions, venue access, fabrication time, render time and review rounds.</p>
+        </div>
+        <div class="feature">
+          <h3>Budget awareness</h3>
+          <p>Creative choices are made with the agreed budget in view. Where a stronger option costs more, the trade-off is explained clearly.</p>
+        </div>
+        <div class="feature">
+          <h3>Documented handover</h3>
+          <p>Final files, formats and source materials agreed in the scope are handed over in an organised way at delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand title="Have a brief ready? Let’s start with a conversation." />
+</BaseLayout>

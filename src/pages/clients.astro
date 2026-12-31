@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABand from '../components/CTABand.astro';
+import { clients, clientNote } from '../data/clients';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Clients', href: '/clients/' },
+];
+
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({
+    title: 'Clients & Project Experience | Brothers Entertainment',
+    description: 'Organisations featured in the documented work of Brothers Entertainment, including IFFCO, International Cooperative Alliance, Save the Children Foundation, IIMCAA, Rural Voice and more.',
+    path: '/clients/',
+  }),
+];
+---
+
+<BaseLayout
+  title="Clients & Project Experience"
+  description="Organisations featured in the documented work of Brothers Entertainment: IFFCO, International Cooperative Alliance, Save the Children Foundation, IIMCAA, Rural Voice, Hilton Hotel and more."
+  path="/clients/"
+  jsonLd={ld}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Clients &amp; Experience</span>
+          <h1>Organisations featured in our work.</h1>
+          <p class="lead">{clientNote}</p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>{clients.length} organisations</strong>
+          Each entry describes the specific assignment only, as recorded in the company profile.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="client-grid" data-reveal-group>
+        {clients.map((c) => (
+          <li class="client-item" data-reveal>
+            <div class="client-rel">{c.relationship}</div>
+            <h2 style="font-size:1.25rem;margin:0 0 0.45rem">{c.name}</h2>
+            <p>{c.work}</p>
+            <div class="client-tags">
+              {c.categories.map((t) => <span class="tag tag--neutral">{t}</span>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="content-layout">
+        <div>
+          <span class="eyebrow">How to read this list</span>
+          <h2>Different kinds of project relationships.</h2>
+          <div class="prose">
+            <p>
+              The organisations above came to Brothers Entertainment through different kinds of work. Some are direct
+              clients who commissioned a film, an event or a campaign. Some are organisations that were the subject of
+              a film or appeared at an event production. Others are government-linked programmes where the team worked
+              as a production or marketing vendor.
+            </p>
+            <p>
+              We list each organisation with the documented assignment so that the relationship is clear. No entry on
+              this page is an endorsement, a testimonial, an ongoing partnership, or an official affiliation unless the
+              work itself says so.
+            </p>
+            <p>
+              Project photographs shown on this website come from the original company profile. We do not publish
+              testimonials or performance claims that are not documented.
+            </p>
+          </div>
+          <div class="btn-row" style="margin-top:1.6rem">
+            <a class="link-arrow" href="/portfolio/">See the projects</a>
+            <a class="link-arrow" href="/about-us/">About Brothers Entertainment</a>
+          </div>
+        </div>
+        <aside class="content-aside">
+          <div class="aside-card">
+            <h3>Sectors served</h3>
+            <ul>
+              <li>Cooperatives and agriculture</li>
+              <li>Government and public programmes</li>
+              <li>Social campaigns and foundations</li>
+              <li>Alumni and membership organisations</li>
+              <li>Hospitality and corporate events</li>
+            </ul>
+          </div>
+          <div class="aside-card aside-cta">
+            <h3>Have a project in mind?</h3>
+            <p>Tell us about your organisation and what you want to create.</p>
+            <a class="btn btn--light btn--sm" href="/contact-us/">Discuss Your Project</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Have a Story to Tell or an Event to Create?',
+  text = 'Share your idea, brief or event requirement. The Brothers Entertainment team will review it and get back to you with a clear, practical approach.',
+} = Astro.props;
+---
+
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2 id="cta-title">{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--light" href="/contact-us/">
+          Discuss Your Project
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <a class="btn" href={`tel:${site.phoneRaw}`}>Call {site.phoneDisplay}</a>
+        <p class="contact-line">
+          Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

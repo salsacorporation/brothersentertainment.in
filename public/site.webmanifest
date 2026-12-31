@@ -1,0 +1,13 @@
+{
+  "name": "Brothers Entertainment",
+  "short_name": "Brothers Ent.",
+  "description": "Creative production and event management company: films, events, branding and product promotions.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#8e2626",
+  "icons": [
+    { "src": "/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

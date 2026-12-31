@@ -1,0 +1,74 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import { site } from '../data/site';
+---
+
+<PolicyLayout
+  title="Cancellation and Refund Policy"
+  h1="Cancellation and Refund Policy"
+  description="Cancellation and Refund Policy for Brothers Entertainment professional production and event management services."
+  path="/cancellation-refund-policy/"
+  intro="This policy explains how cancellation, rescheduling, payment and refund matters are handled for professional services provided by Brothers Entertainment."
+>
+  <h2>1. Nature of our services</h2>
+  <p>
+    Brothers Entertainment provides professional creative and production services, including film production, event
+    management, live streaming, branding, web development, digital marketing, photography and product promotions. Each
+    project is planned around the client’s specific requirement and agreed in a written proposal or agreement.
+  </p>
+
+  <h2>2. No online payments on this website</h2>
+  <p>
+    This website does not sell products or services online and does not process any online payments. We do not collect
+    card details, bank details or other payment information through this website. Payments for projects, where
+    applicable, are handled separately as per the agreed proposal or agreement.
+  </p>
+
+  <h2>3. Project-specific terms</h2>
+  <p>
+    Cancellation, rescheduling, payment, suspension and refund conditions depend on the nature and stage of each
+    project. They are set out in the written proposal or agreement for that project. This page does not replace those
+    project-specific terms.
+  </p>
+  <p>Such conditions may take into account, for example:</p>
+  <ul>
+    <li>the stage of the project at the time of the request;</li>
+    <li>shoot days, event dates, venue bookings and vendor commitments already made;</li>
+    <li>fabrication, printing, travel, casting and equipment costs already incurred;</li>
+    <li>third-party commitments that cannot be recovered; and</li>
+    <li>work already completed or in progress.</li>
+  </ul>
+
+  <h2>4. Cancellation or rescheduling requests</h2>
+  <p>
+    If you need to cancel, pause or reschedule an existing assignment, contact us as early as possible by phone or
+    email so that the impact can be assessed and the next steps agreed in writing. We will try to accommodate a
+    rescheduled date where practical, but this depends on availability and on commitments already made.
+  </p>
+
+  <h2>5. Refunds</h2>
+  <p>
+    Where a refund or adjustment is due, it is assessed according to the applicable written agreement and relevant law.
+    We do not publish fixed refund percentages or fixed cancellation deadlines here, because each project has a
+    different cost structure. Any refund will be processed through the same channel used for the original payment.
+  </p>
+
+  <h2>6. Our cancellation</h2>
+  <p>
+    In the unlikely event that we are unable to deliver an agreed project because of circumstances on our side, we will
+    inform you promptly and agree a fair resolution in line with the applicable agreement, which may include
+    rescheduling or an adjustment for undelivered work.
+  </p>
+
+  <h2>7. Consumer rights</h2>
+  <p>
+    Nothing in this policy limits any rights you may have under applicable consumer protection law in India.
+  </p>
+
+  <h2>8. How to contact us about an existing assignment</h2>
+  <p>
+    For questions about an existing project, cancellation, rescheduling or payment, contact Brothers Entertainment at
+    <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}, with your project name and agreement
+    reference, if any.
+  </p>
+</PolicyLayout>

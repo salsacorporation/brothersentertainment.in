@@ -1,0 +1,91 @@
+---
+import { site, policyLinks, primaryCategories } from '../data/site';
+import { portfolioCategories } from '../data/projects';
+import { mapLink } from '../data/site';
+
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src={site.logo} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} loading="lazy" />
+        <p>
+          Brothers Entertainment is a creative production and event management company with more than ten years of
+          expertise in films, events, branding and product promotions.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/clients/">Clients</a></li>
+          <li><a href="/our-process/">Our Process</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          {primaryCategories.map((c) => (
+            <li><a href={c.href}>{c.title}</a></li>
+          ))}
+          <li><a href="/services/advertising-films/">Advertising Films</a></li>
+          <li><a href="/services/live-streaming/">Live Streaming</a></li>
+          <li><a href="/services/animation/">Animation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portfolio</h3>
+        <ul>
+          <li><a href="/portfolio/">All Work</a></li>
+          {portfolioCategories.map((c) => (
+            <li><a href={`/portfolio/${c.slug}/`}>{c.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <div>
+        <h3>Corporate Office</h3>
+        <address>
+          {site.offices[0].lines.map((l) => <>{l}<br /></>)}
+          <a href={mapLink(site.offices[0])} target="_blank" rel="noopener noreferrer">Get directions</a>
+        </address>
+      </div>
+      <div>
+        <h3>Registered Office</h3>
+        <address>
+          {site.offices[1].lines.map((l) => <>{l}<br /></>)}
+          <a href={mapLink(site.offices[1])} target="_blank" rel="noopener noreferrer">Get directions</a>
+        </address>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href={`tel:${site.phoneRaw}`}>{site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href="/contact-us/">Send a project brief</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p style="margin:0">© {year} {site.name}. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Policies">
+        {policyLinks.map((p) => (
+          <a href={p.href}>{p.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+  <button class="to-top" type="button" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+</footer>

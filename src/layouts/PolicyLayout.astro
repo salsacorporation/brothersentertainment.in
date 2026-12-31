@@ -1,0 +1,52 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema, webPageSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  intro: string;
+  path: string;
+  updated?: string;
+}
+const { title, h1, description, intro, path, updated = '31 December 2026' } = Astro.props;
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: title, href: path },
+];
+const ld = [
+  breadcrumbSchema(crumbs),
+  webPageSchema({ title, description, path }),
+];
+---
+
+<BaseLayout title={`${title} | ${site.name}`} description={description} path={path} jsonLd={ld}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="page-hero-grid">
+        <div>
+          <span class="eyebrow">Legal &amp; Information</span>
+          <h1>{h1}</h1>
+          <p class="lead">{intro}</p>
+        </div>
+        <div class="page-hero-aside">
+          <strong>Last updated: {updated}</strong>
+          Brothers Entertainment, {site.offices[0].label}, Gurugram, Haryana, India. Email <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="policy-body">
+        <p class="policy-meta">Applies to: https://brothersentertainment.in · Last updated: {updated}</p>
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

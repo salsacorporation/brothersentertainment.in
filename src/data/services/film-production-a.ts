@@ -1,0 +1,210 @@
+import type { ServiceEntry } from './types';
+import { categoryImages } from './types';
+
+export const filmProductionA: ServiceEntry[] = [
+  {
+    slug: 'advertising-films',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Advertising Films',
+    h1: 'Advertising Film Production',
+    short: 'Campaign films that present a brand, a product or a public message in a memorable way.',
+    metaTitle: 'Advertising Film Production Services | Brothers Entertainment',
+    metaDescription:
+      'Advertising film production by Brothers Entertainment: concept, scripting, filming, editing and post-production for brand, product and campaign films.',
+    image: categoryImages.clapper,
+    imageAlt: 'A film clapperboard ready for the next take on a production set.',
+    intro: [
+      'An advertising film has a short time to make its point. Brothers Entertainment produces ad films that lead with a clear idea, a strong visual and a message the audience can remember after the film ends.',
+      'The team works with brands, agencies and institutions on campaign films for television and digital platforms, from the first concept to the delivered master.',
+    ],
+    includes: [
+      'Campaign concept and creative development',
+      'Script, treatment and storyboard',
+      'Casting and model coordination',
+      'Location scouting and set design',
+      'Live-action filming with a cinema crew',
+      'Editing, colour correction, sound design and music',
+      'Graphics, titles and brand supers',
+      'Cut-downs for digital and social platforms',
+    ],
+    applications: [
+      'Brand and product campaigns',
+      'Festival and seasonal promotions',
+      'Public awareness and government campaigns',
+      'Product launch films',
+      'Social media video advertising',
+    ],
+    approach: [
+      'Advertising work starts with the single message the film must land. The creative team develops a concept around it, writes the script and builds a storyboard that shows the client exactly what will be filmed.',
+      'Production is planned so that the film works in the formats it will run in. During post-production the edit is refined, the grade is set and sound and graphics are finished to broadcast quality.',
+    ],
+    workflow: [
+      { title: 'Brief', text: 'Define the product, audience, message and media plan.' },
+      { title: 'Concept and script', text: 'Develop the idea, script and storyboard.' },
+      { title: 'Pre-production', text: 'Plan cast, location, crew, schedule and budget.' },
+      { title: 'Production', text: 'Film the live-action footage on set or on location.' },
+      { title: 'Post-production', text: 'Edit, grade, mix and finish graphics and titles.' },
+      { title: 'Delivery', text: 'Review with the client and deliver final master and cut-downs.' },
+    ],
+    deliverables: [
+      'Final advertising film in agreed formats',
+      'Short cut-downs for social media and digital',
+      'Poster frames and production stills where in scope',
+      'Subtitles or supers for muted playback where needed',
+      'Project files archived for future edits',
+    ],
+    related: ['corporate-films', 'short-films', 'product-videography', 'animation'],
+    faqs: [
+      {
+        q: 'How long does an advertising film take to produce?',
+        a: 'The schedule depends on the idea, the locations, the cast and the post-production needs. A simple single-day shoot is quicker than a multi-location campaign. Timelines are agreed at the proposal stage.',
+      },
+      {
+        q: 'Can you produce the ad film and its social cut-downs together?',
+        a: 'Yes. Planning the master film and its vertical or square cut-downs at the shoot stage saves time and keeps the campaign consistent across formats.',
+      },
+      {
+        q: 'Do you work with advertising agencies?',
+        a: 'Yes. Brothers Entertainment can work directly with a brand or as a production partner for an advertising or marketing agency.',
+      },
+    ],
+    projectSlugs: ['namaste-india', 'nano-urea'],
+  },
+  {
+    slug: 'corporate-films',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Corporate Films',
+    h1: 'Corporate Film Production',
+    short: 'Institutional and corporate films for milestones, profiles, summits and internal audiences.',
+    metaTitle: 'Corporate Film Production Services | Brothers Entertainment',
+    metaDescription:
+      'Corporate film production by Brothers Entertainment for organisations, institutions and milestones: concept, interviews, filming and post-production.',
+    image: categoryImages.camera,
+    imageAlt: 'A professional cinema camera rig on a table against a light background.',
+    intro: [
+      'A corporate film presents an organisation in its own words. Brothers Entertainment produces corporate and institutional films that explain who an organisation is, what it does and what it has achieved.',
+      'The work includes milestone films, organisational profiles, summit films and films for internal and external audiences, produced with the same care as a broadcast campaign.',
+    ],
+    includes: [
+      'Organisational profile films',
+      'Milestone and anniversary films',
+      'Summit and conference films',
+      'Leadership and stakeholder interviews',
+      'On-location filming across offices, plants and sites',
+      'Archival footage and stills integration',
+      '2D motion graphics and data visuals',
+      'Subtitled and multi-format delivery',
+    ],
+    applications: [
+      'Company profiles and institution introductions',
+      'Anniversary and milestone celebrations',
+      'Annual general meetings and conferences',
+      'Investor and partner communication',
+      'Government and public sector programmes',
+    ],
+    approach: [
+      'Corporate films are built on research. The team studies the organisation, speaks with the people who know the work and finds the story that will connect with the audience.',
+      'Interviews, site footage and graphics are combined in the edit so that the film feels credible and complete. Brand guidelines, tone and terminology are followed closely throughout.',
+    ],
+    workflow: [
+      { title: 'Research and brief', text: 'Study the organisation, its audience and the purpose of the film.' },
+      { title: 'Script and plan', text: 'Write the script, interview plan and shot list; schedule the shoot.' },
+      { title: 'Filming', text: 'Capture interviews, site footage and supporting visuals.' },
+      { title: 'Post-production', text: 'Edit, colour grade, add graphics, music and voice-over.' },
+      { title: 'Review and delivery', text: 'Share drafts, apply feedback and deliver final formats.' },
+    ],
+    deliverables: [
+      'Final corporate film in agreed formats',
+      'Short version or social cut-downs where in scope',
+      'Interview footage and stills where agreed',
+      'Subtitles for the final film',
+      'Archived project files',
+    ],
+    related: ['advertising-films', 'documentary-films', 'animation', 'live-streaming'],
+    faqs: [
+      {
+        q: 'Can a corporate film include our existing footage and photographs?',
+        a: 'Yes. Existing footage, stills, logos and brand assets can be integrated into the film where the quality is suitable.',
+      },
+      {
+        q: 'Do you handle the interviews too?',
+        a: 'Yes. Interview planning, filming and editing can be part of the scope, including guidance on questions, framing and lighting.',
+      },
+      {
+        q: 'Do you produce corporate films in Hindi and English?',
+        a: 'Yes. Films are produced in the language the audience needs, with subtitles where required.',
+      },
+    ],
+    projectSlugs: ['iffco-corporate-film', 'iffco-golden-jubilee', 'ica-global-summit-2024', 'what-if'],
+  },
+  {
+    slug: 'documentary-films',
+    kind: 'service',
+    category: 'film-production',
+    title: 'Documentary Films',
+    h1: 'Documentary Film Production',
+    short: 'Real stories, real people and real places, told with a clear narrative and honest visuals.',
+    metaTitle: 'Documentary Film Production Services | Brothers Entertainment',
+    metaDescription:
+      'Documentary film production by Brothers Entertainment for social campaigns, institutions and biographical films, from research to final delivery.',
+    image: categoryImages.studio,
+    imageAlt: 'A professional studio light on a stand in a clean, bright studio.',
+    intro: [
+      'Documentary films are built on observation and trust. Brothers Entertainment produces documentaries for social campaigns, institutions and public programmes, and for biographical and thematic stories.',
+      'The approach is to listen first, then film. The team works with real people and real settings, and edits the material into a clear, well-paced narrative.',
+    ],
+    includes: [
+      'Research and story development',
+      'Field interviews and observational filming',
+      'On-location shooting in challenging environments',
+      'Archival research and footage sourcing',
+      'Narration scripting and voice-over',
+      'Editing, colour correction and sound mix',
+      'Subtitles for regional and international audiences',
+      'Campaign and social formats',
+    ],
+    applications: [
+      'Social campaigns and foundation films',
+      'Biographical and commemorative films',
+      'Public programme documentation',
+      'Health, education and rural development stories',
+      'Institutional and CSR storytelling',
+    ],
+    approach: [
+      'A documentary depends on what is discovered during research and filming. The team prepares a detailed outline and interview plan, but stays open to the story that emerges on location.',
+      'In the edit, the material is shaped into a narrative with a clear beginning, middle and end, while keeping the voices of the people in the film at the centre.',
+    ],
+    workflow: [
+      { title: 'Research', text: 'Study the subject, people, locations and context.' },
+      { title: 'Outline and plan', text: 'Prepare the story outline, interview list and shooting schedule.' },
+      { title: 'Field filming', text: 'Film interviews, observational footage and location visuals.' },
+      { title: 'Edit and script', text: 'Build the narrative, write narration and structure the film.' },
+      { title: 'Finish', text: 'Colour, sound mix, subtitles and final delivery.' },
+    ],
+    deliverables: [
+      'Final documentary film in agreed formats',
+      'Short version for campaigns and social media where in scope',
+      'Subtitles and transcripts where required',
+      'Production stills where agreed',
+      'Archived footage and project files',
+    ],
+    related: ['corporate-films', 'short-films', 'advertising-films', 'animation'],
+    faqs: [
+      {
+        q: 'Can you film a documentary in rural or remote locations?',
+        a: 'Yes. Field shooting is planned around the location, travel time, permissions and power supply. The production plan is shared before the shoot.',
+      },
+      {
+        q: 'Do you use real people or actors in documentaries?',
+        a: 'Documentaries use real people and real settings. Where a reconstruction is needed for clarity, it is clearly planned and labelled.',
+      },
+      {
+        q: 'Can the documentary be used in a social media campaign?',
+        a: 'Yes. The master film can be planned together with short vertical cut-downs for social platforms.',
+      },
+    ],
+    projectSlugs: ['lets-get-gudiya-into-school', 'ncc-event-2021', 'nepal-earthquake'],
+  },
+];
