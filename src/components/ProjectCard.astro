@@ -33,7 +33,7 @@ const lightboxSrc = p.image ? `${imageBase(p.image)}-810.jpg` : '';
             data-alt={p.imageAlt}
             data-title={p.title}
             data-caption={p.summary}
-            aria-label={`View photo: ${p.title}`}
+            aria-label={`View photo: ${p.title} — ${categoryLabel(p.categories[0])}`}
           >
             <ResponsiveImage src={p.image} sizes={CARD_SIZES} alt={p.imageAlt || p.title} width={405} height={230} loading="lazy" />
             <span class="tag thumb-tag">{categoryLabel(p.categories[0])}</span>

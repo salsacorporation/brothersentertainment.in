@@ -656,7 +656,7 @@
 }
 .filter-count {
   font-size: 0.8rem;
-  opacity: 0.7;
+  color: var(--ink-2);
   margin-left: 0.3rem;
 }
 .portfolio-grid {
@@ -1411,9 +1411,6 @@ html:not(.js) .no-js-note {
 }
 .field-error:empty {
   display: none;
-}
-.btn.is-disabled {
-  opacity: 0.55;
 }
 .form-actions {
   display: flex;
