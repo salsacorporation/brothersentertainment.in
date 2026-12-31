@@ -654,6 +654,9 @@
   border-color: var(--ink);
   color: #fff;
 }
+.filter-btn[aria-pressed='true'] .filter-count {
+  color: #ececec;
+}
 .filter-count {
   font-size: 0.8rem;
   color: var(--ink-2);
