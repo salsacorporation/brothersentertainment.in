@@ -20,6 +20,10 @@ company. Live at **https://brothersentertainment.in** (GitHub Pages, custom doma
 | `npm run build` | Build the production site into `dist/` |
 | `npm run preview` | Serve the built `dist/` locally at http://localhost:4321 |
 | `npm run check` | Run Astro's type check |
+| `npm run images` | Rebuild responsive image variants from `private/work/` masters (needs Pillow) |
+| `npm run qa` | Browser QA of key pages at 3 widths (needs `python3 -m playwright`) |
+| `npm run qa:full` | Browser QA of all 52 pages x 18 widths plus contact/privacy/reduced-motion regression tests |
+| `python3 scripts/check-static.py dist` | Static validation of the build (links, assets, titles, descriptions, canonicals, sitemap) |
 
 ## Project structure
 
@@ -117,3 +121,16 @@ generated from the same data.
 - Images are local, lazy-loaded below the fold, with width/height set. The hero image is eager and
   high-priority. Fonts are preloaded and local.
 - No third-party scripts, no external requests at runtime except links you click.
+
+## v2.0 notes
+
+- Images: original company-profile hero and project photographs are genuine assets; all other
+  photography is licensed stock (see `IMAGE-CREDITS.md`). `src/lib/images.ts` lists the width
+  variants; `src/components/ResponsiveImage.astro` emits `<picture>` with WebP and JPEG sources.
+- Contact page: the form has no `name` attributes and no action, so native submission cannot put
+  visitor data in the URL. Direct email/phone links are always visible. With JavaScript, the
+  "Prepare Email" composer builds a `mailto:` link from the current field values and invalidates
+  it on every edit. Copy-to-clipboard is available as a fallback. Delivery is by the visitor's
+  own email application only; there is no backend.
+- Service pages use a light split editorial hero (image beside text, no dark overlays).
+- Sitemap omits `lastmod` because no reliable per-page modification dates exist.
