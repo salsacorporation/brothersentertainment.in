@@ -11,7 +11,7 @@ await mkdir(out('services'), { recursive: true });
 await mkdir(out('general'), { recursive: true });
 await mkdir(out('projects'), { recursive: true });
 
-async function emit(src, basePath, widths, { aspect = null, sharpen = null, quality = 86 } = {}) {
+async function emit(src, basePath, widths, { aspect = null, sharpen = null, quality = 86, enlarge = false } = {}) {
   for (const w of widths) {
     let img = sharp(src).rotate();
     if (aspect) {
@@ -19,7 +19,7 @@ async function emit(src, basePath, widths, { aspect = null, sharpen = null, qual
       const h = Math.round(w / aspect);
       img = img.resize(w, h, { fit: 'cover', position: 'attention' });
     } else {
-      img = img.resize({ width: w, withoutEnlargement: true });
+      img = img.resize({ width: w, withoutEnlargement: !enlarge, kernel: 'lanczos3' });
     }
     if (sharpen) img = img.sharpen(sharpen);
     const buffer = await img.toBuffer();
@@ -51,5 +51,5 @@ for (const name of ['branding-desk', 'product-studio', 'film-set', 'event-stage'
 // 4. Genuine project photographs recovered natively from the company profile (page 9 grid, ~405 px wide)
 for (const f of (await readdir('private/work/native')).filter((f) => f.endsWith('.png'))) {
   const slug = f.replace('.png', '');
-  await emit(path.join('private/work/native', f), `projects/${slug}`, [405, 810], { sharpen: { sigma: 0.75, m1: 0.6, m2: 0.4 }, quality: 90 });
+  await emit(path.join('private/work/native', f), `projects/${slug}`, [405, 810], { sharpen: { sigma: 0.8, m1: 0.8, m2: 0.5 }, quality: 90, enlarge: true });
 }
