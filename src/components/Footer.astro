@@ -10,7 +10,7 @@ const year = 2026;
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src={site.logo} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} loading="lazy" />
+        <img src={site.logo} srcset={`${site.logo} 1x, ${site.logo2x} 2x`} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} loading="lazy" />
         <p>
           Brothers Entertainment is a creative production and event management company with more than ten years of
           expertise in films, events, branding and product promotions.

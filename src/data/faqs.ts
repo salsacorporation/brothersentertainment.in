@@ -19,7 +19,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'How much experience does the team have?',
-        a: 'Brothers Entertainment is a production and event management company with more than ten years of expertise, as stated in the company profile. This experience spans films, events, branding and promotional production.',
+        a: 'Brothers Entertainment is a production and event management company with more than ten years of expertise. This experience spans films, events, branding and promotional production.',
       },
       {
         q: 'Do you work with government and public sector organisations?',
@@ -36,7 +36,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Do you produce corporate films?',
-        a: 'Yes. Corporate films are a core service, covering organisation profiles, milestones, summits and internal communication films. IFFCO Corporate Film, IFFCO Golden Jubilee and the ICA Global Summit 2024 film are examples of documented work.',
+        a: 'Yes. Corporate films are a core service, covering organisation profiles, milestones, summits and internal communication films. IFFCO Corporate Film, IFFCO Golden Jubilee and the ICA Global Summit 2024 film are examples of this work.',
       },
       {
         q: 'Do you produce documentary films?',
@@ -44,7 +44,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Do you produce animated films?',
-        a: 'Yes. The team produces 2D animation, 3D animation and stop-motion, including product and technical explainer films. Nano Fertilizer is a documented 3D animation film produced for IFFCO.',
+        a: 'Yes. The team produces 2D animation, 3D animation and stop-motion, including product and technical explainer films. Nano Fertilizer is a 3D animation film produced for IFFCO.',
       },
       {
         q: 'Can a film combine live action and animation?',
@@ -65,7 +65,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'What types of events do you manage?',
-        a: 'Corporate events, conferences, summits, festivals, product launches, alumni meets, award ceremonies and exhibitions. Rural Voice, IIMCAA, Dhauladhar Festival and the Hilton Hotel event stalls are documented event projects.',
+        a: 'Corporate events, conferences, summits, festivals, product launches, alumni meets, award ceremonies and exhibitions. Rural Voice, IIMCAA, Dhauladhar Festival and the Hilton Hotel event stalls are examples of event projects.',
       },
       {
         q: 'Do you design and fabricate stages and exhibition stalls?',
@@ -82,7 +82,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: 'Do you provide live streaming?',
-        a: 'Yes. Brothers Entertainment provides multi-camera live streaming for conferences, summits, institutional programmes and corporate events. Documented live streaming work includes multiple assignments for the Population Foundation of India, IIMCAA, IFFCO and the Ministry of Cooperation, Government of India.',
+        a: 'Yes. Brothers Entertainment provides multi-camera live streaming for conferences, summits, institutional programmes and corporate events. Live streaming work includes multiple assignments for the Population Foundation of India, IIMCAA, IFFCO and the Ministry of Cooperation, Government of India.',
       },
       {
         q: 'What are the requirements for a live stream?',
@@ -116,7 +116,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: 'Do you do product shoots?',
-        a: 'Yes. Product photography, product videography and model shoots are part of the product launches and promotions service. Naught Gabru is a documented product shoot with a model.',
+        a: 'Yes. Product photography, product videography and model shoots are part of the product launches and promotions service. Naught Gabru is an example of a product shoot with a model.',
       },
       {
         q: 'Can one shoot provide both photographs and video?',
@@ -179,7 +179,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: 'How can I share a project brief?',
-        a: 'Use the project brief composer on the Contact Us page. Fill in your name, contact details and project requirement, then prepare an email to info@brothersentertainment.in. You can also call +91 98385 56646.',
+        a: 'Use the project brief composer on the Contact Us page. Fill in your name, contact details and project requirement, then prepare an email to info@brothersentertainment.in. The composer needs JavaScript; without it, you can email or call us directly. You can also call +91 98385 56646.',
       },
       {
         q: 'What are your office locations?',

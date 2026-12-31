@@ -4,6 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Faq from '../../components/Faq.astro';
 import CTABand from '../../components/CTABand.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import { SERVICE_SIZES } from '../../lib/images';
 import { site } from '../../data/site';
 import { allServices, categoryServices, servicesInCategory, getCategory } from '../../data/services';
 import type { ServiceEntry, CategorySlug } from '../../data/services';
@@ -58,27 +60,37 @@ const ld = [
 ---
 
 <BaseLayout title={s.metaTitle} description={s.metaDescription} path={path} image={s.image} imageAlt={s.imageAlt} jsonLd={ld}>
-  <section class="page-hero page-hero--image" style={`--hero-img: url('${s.image}')`}>
+  <section class="page-hero page-hero--split">
     <div class="container">
       <Breadcrumbs items={crumbs} />
       <div class="page-hero-grid">
-        <div>
+        <div class="page-hero-copy">
           {isCategory ? <span class="tag">Primary service</span> : <span class="tag">{category.title}</span>}
           <h1>{s.h1}</h1>
           <p class="lead">{s.short}</p>
           <div class="btn-row" style="margin-top:1.6rem">
-            <a class="btn btn--light" href="/contact-us/">Discuss Your Project</a>
+            <a class="btn" href="/contact-us/">Discuss Your Project</a>
             {isCategory ? (
-              <a class="btn" href="#capabilities">Key capabilities</a>
+              <a class="btn btn--outline" href="#capabilities">Key capabilities</a>
             ) : (
-              <a class="btn" href={`/services/${category.slug}/`}>Back to {category.title}</a>
+              <a class="btn btn--outline" href={`/services/${category.slug}/`}>Back to {category.title}</a>
             )}
           </div>
+          <p class="page-hero-note">
+            <strong>Brothers Entertainment</strong> · {site.experienceStatement}
+          </p>
         </div>
-        <div class="page-hero-aside">
-          <strong>Brothers Entertainment</strong>
-          {site.experienceStatement}. {isCategory ? 'Explore the individual services below.' : `Part of our ${category.title} service.`}
-        </div>
+        <figure class="page-hero-media">
+          <ResponsiveImage
+            src={s.image}
+            sizes={SERVICE_SIZES}
+            alt={s.imageAlt}
+            width={1200}
+            height={750}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
       </div>
     </div>
   </section>
@@ -161,7 +173,7 @@ const ld = [
           {relatedProjects.length > 0 && (
             <div class="content-block">
               <h2>Relevant project experience</h2>
-              <p>Documented work from the Brothers Entertainment company profile.</p>
+              <p>Selected projects from our portfolio that show this service in practice.</p>
               <div class="portfolio-grid" style="margin-top:1.4rem">
                 {relatedProjects.map((p) => <ProjectCard project={p} />)}
               </div>

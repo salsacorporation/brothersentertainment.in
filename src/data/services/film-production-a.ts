@@ -12,8 +12,8 @@ export const filmProductionA: ServiceEntry[] = [
     metaTitle: 'Advertising Film Production Services | Brothers Entertainment',
     metaDescription:
       'Advertising film production by Brothers Entertainment: concept, scripting, filming, editing and post-production for brand, product and campaign films.',
-    image: categoryImages.clapper,
-    imageAlt: 'A film clapperboard ready for the next take on a production set.',
+    image: '/images/services/advertising-films-1200.jpg',
+    imageAlt: 'A small commercial film set with softbox lights and a camera on a tripod pointed at a product table.',
     intro: [
       'An advertising film has a short time to make its point. Brothers Entertainment produces ad films that lead with a clear idea, a strong visual and a message the audience can remember after the film ends.',
       'The team works with brands, agencies and institutions on campaign films for television and digital platforms, from the first concept to the delivered master.',
@@ -81,8 +81,8 @@ export const filmProductionA: ServiceEntry[] = [
     metaTitle: 'Corporate Film Production Services | Brothers Entertainment',
     metaDescription:
       'Corporate film production by Brothers Entertainment for organisations, institutions and milestones: concept, interviews, filming and post-production.',
-    image: categoryImages.camera,
-    imageAlt: 'A professional cinema camera rig on a table against a light background.',
+    image: '/images/services/corporate-films-1200.jpg',
+    imageAlt: 'A camera operator filming a conversation between two colleagues in a bright office.',
     intro: [
       'A corporate film presents an organisation in its own words. Brothers Entertainment produces corporate and institutional films that explain who an organisation is, what it does and what it has achieved.',
       'The work includes milestone films, organisational profiles, summit films and films for internal and external audiences, produced with the same care as a broadcast campaign.',
@@ -149,8 +149,8 @@ export const filmProductionA: ServiceEntry[] = [
     metaTitle: 'Documentary Film Production Services | Brothers Entertainment',
     metaDescription:
       'Documentary film production by Brothers Entertainment for social campaigns, institutions and biographical films, from research to final delivery.',
-    image: categoryImages.studio,
-    imageAlt: 'A professional studio light on a stand in a clean, bright studio.',
+    image: '/images/services/documentary-films-1200.jpg',
+    imageAlt: 'A camera operator with a cinema camera rig filming on location outdoors.',
     intro: [
       'Documentary films are built on observation and trust. Brothers Entertainment produces documentaries for social campaigns, institutions and public programmes, and for biographical and thematic stories.',
       'The approach is to listen first, then film. The team works with real people and real settings, and edits the material into a clear, well-paced narrative.',

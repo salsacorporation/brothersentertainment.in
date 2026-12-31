@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CTABand from '../../components/CTABand.astro';
 import Faq from '../../components/Faq.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
 import { categoryServices, servicesInCategory } from '../../data/services';
 import { projects } from '../../data/projects';
 import { serviceSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
@@ -14,16 +15,16 @@ const crumbs = [
 ];
 
 const images: Record<string, string> = {
-  'film-production': '/images/services/film-set.jpg',
-  'event-management': '/images/services/event-stage.jpg',
-  'branding-marketing': '/images/services/branding-desk.jpg',
-  'product-launch-promotions': '/images/services/product-studio.jpg',
+  'film-production': '/images/services/category-film-production-1200.jpg',
+  'event-management': '/images/services/category-event-management-1200.jpg',
+  'branding-marketing': '/images/services/branding-desk-1100.jpg',
+  'product-launch-promotions': '/images/services/product-studio-1100.jpg',
 };
 const alt: Record<string, string> = {
-  'film-production': 'A film crew on a bright production set with a cinema camera on a tripod.',
-  'event-management': 'A conference stage with a wide screen, stage lighting and seated audience.',
-  'branding-marketing': 'A creative design desk with colour swatches, printed brand layouts and a laptop.',
-  'product-launch-promotions': 'A product photography studio with a product on a white sweep and softbox lights.',
+  'film-production': 'A film crew working with a cinema camera rig on a bright production set.',
+  'event-management': 'A festival stage lit with beams of light and large LED screens above the crowd.',
+  'branding-marketing': 'A creative studio desk with colour swatches, printed brand layouts and a laptop.',
+  'product-launch-promotions': 'A product photography studio with a camera and softbox lights around a product on a white sweep.',
 };
 
 const showcaseProjects = ['namaste-india', 'rural-voice', 'nano-fertilizer']
@@ -62,7 +63,7 @@ const ld = [
   title="Services — Film, Event, Branding & Product Promotion Services"
   description="Services from Brothers Entertainment: film production, event management, branding and marketing, and product launches and promotions, with detailed pages for each service."
   path="/services/"
-  image="/images/services/film-set.jpg"
+  image="/images/services/category-film-production-1200.jpg"
   imageAlt="A film crew on a production set with a cinema camera."
   jsonLd={ld}
 >
@@ -119,7 +120,7 @@ const ld = [
             </div>
             <div style="direction:ltr" data-reveal>
               <figure class="media-figure media-figure--wide" style="aspect-ratio: 4 / 3.1">
-                <img src={images[cat.slug]} alt={alt[cat.slug]} width="1100" height="594" loading="lazy" decoding="async" />
+                <ResponsiveImage src={images[cat.slug]} sizes="(max-width: 900px) 92vw, 560px" alt={alt[cat.slug]} width={1200} height={750} loading="lazy" />
               </figure>
             </div>
           </div>

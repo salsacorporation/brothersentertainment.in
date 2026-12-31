@@ -3,9 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Faq from '../components/Faq.astro';
 import CTABand from '../components/CTABand.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
+import { HERO_SIZES } from '../lib/images';
 import { site } from '../data/site';
 import { categoryServices, servicesInCategory } from '../data/services';
-import { projects, categoryLabel, projectHref } from '../data/projects';
+import { projects, categoryLabel } from '../data/projects';
 import { generalProcess } from '../data/process';
 import { clients, clientNote } from '../data/clients';
 import { homepageFaqs } from '../data/faqs';
@@ -19,10 +21,10 @@ const showcaseCaps: Record<string, string[]> = {
 };
 
 const showcaseImages: Record<string, { src: string; alt: string }> = {
-  'film-production': { src: '/images/services/film-set.jpg', alt: 'A film crew filming on a bright production set with a cinema camera on a tripod.' },
-  'event-management': { src: '/images/services/event-stage.jpg', alt: 'A corporate conference stage with a wide LED screen, stage lighting and a seated audience.' },
-  'branding-marketing': { src: '/images/services/branding-desk.jpg', alt: 'A creative design desk with colour swatches, printed brand layouts and a laptop.' },
-  'product-launch-promotions': { src: '/images/services/product-studio.jpg', alt: 'A product photography studio with a cosmetic bottle on a white sweep and softbox lighting.' },
+  'film-production': { src: '/images/services/category-film-production-1200.jpg', alt: 'A film crew working with a cinema camera rig on a bright production set.' },
+  'event-management': { src: '/images/services/category-event-management-1200.jpg', alt: 'A festival stage lit with beams of light and large LED screens above the crowd.' },
+  'branding-marketing': { src: '/images/services/branding-desk-1100.jpg', alt: 'A creative design desk with colour swatches, printed brand layouts and a laptop.' },
+  'product-launch-promotions': { src: '/images/services/product-studio-1100.jpg', alt: 'A product photography studio with a cosmetic bottle on a white sweep and softbox lighting.' },
 };
 
 const featured = ['namaste-india', 'ncc-event-2021', 'lets-get-gudiya-into-school', 'iimcaa', 'rural-voice', 'naught-gabru']
@@ -92,15 +94,14 @@ const ld = [
         </div>
         <div class="hero-visual">
           <div class="hero-frame">
-            <img
-              src="/images/general/hero-cinema.jpg"
-              srcset="/images/general/hero-cinema-700.jpg 700w, /images/general/hero-cinema.jpg 1400w"
-              sizes="(max-width: 900px) 92vw, 600px"
+            <ResponsiveImage
+              src="/images/general/hero-cinema-2359.jpg"
+              sizes={HERO_SIZES}
               alt="A camera operator filming a scene on location with production lighting and a monitor in the foreground."
-              width="1400"
-              height="890"
+              width={2359}
+              height={1500}
+              loading="eager"
               fetchpriority="high"
-              decoding="async"
             />
           </div>
           <span class="hero-accent" aria-hidden="true"></span>
@@ -154,7 +155,7 @@ const ld = [
         <div data-reveal style="--reveal-delay:120ms">
           <div class="media-stack">
             <figure class="media-figure media-figure--wide" style="aspect-ratio: 4 / 3.2">
-              <img src="/images/general/studio-light.jpg" alt="A professional studio light on a stand in a clean, bright studio." width="720" height="640" loading="lazy" decoding="async" />
+              <ResponsiveImage src="/images/general/about-studio-1200.jpg" sizes="(max-width: 900px) 92vw, 560px" alt="A camera operator filming a presenter on a bright studio set with a large monitor in view." width={1200} height={750} loading="lazy" />
             </figure>
           </div>
           <p class="figure-caption" style="margin-top:1.6rem">
@@ -178,7 +179,7 @@ const ld = [
           const img = showcaseImages[cat.slug];
           return (
             <a class="showcase-item" href={`/services/${cat.slug}/`} data-reveal>
-              <img src={img.src} alt={img.alt} width="1100" height="594" loading="lazy" decoding="async" />
+              <ResponsiveImage src={img.src} sizes="(max-width: 900px) 92vw, 700px" alt={img.alt} width={1200} height={750} loading="lazy" />
               <div class="showcase-content">
                 <span class="num">0{i + 1}</span>
                 <h3>{cat.title}</h3>

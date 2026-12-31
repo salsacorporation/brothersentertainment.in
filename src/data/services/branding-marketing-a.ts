@@ -12,8 +12,8 @@ export const brandingMarketingA: ServiceEntry[] = [
     metaTitle: 'Branding Services & Creative Identity Design | Brothers Entertainment',
     metaDescription:
       'Branding services by Brothers Entertainment: brand identity, logo and visual system, campaign key visuals, brand guidelines and marketing collateral.',
-    image: categoryImages.brand,
-    imageAlt: 'A creative design desk with colour swatch fans, printed brand mockups and sketches beside a laptop.',
+    image: '/images/services/branding-1200.jpg',
+    imageAlt: 'Printed brand collateral, cards and mockups arranged on a studio table.',
     intro: [
       'A brand is more than a logo. Brothers Entertainment builds creative identities that define how an organisation looks, speaks and is remembered across print, video and digital media.',
       'The branding service covers identity design, campaign visuals and brand guidelines, and connects directly with the production team that will bring the brand to life in films and events.',
@@ -83,8 +83,8 @@ export const brandingMarketingA: ServiceEntry[] = [
     metaTitle: 'Website Development Services | Corporate Websites | Brothers Entertainment',
     metaDescription:
       'Website development by Brothers Entertainment: responsive corporate websites, portfolio and institutional sites, designed around the brand and built for speed and accessibility.',
-    image: categoryImages.animation,
-    imageAlt: 'A workstation with monitors showing web design and motion graphics workspaces.',
+    image: '/images/services/web-development-1200.jpg',
+    imageAlt: 'A laptop showing code on its screen on a clean wooden desk with a notebook.',
     intro: [
       'A website is often the first place a customer or partner meets a brand. Brothers Entertainment designs and develops responsive websites that present the organisation clearly, load quickly and work on every device.',
       'The service covers corporate websites, institutional sites, portfolio and campaign pages, built with the brand identity created by the same team.',

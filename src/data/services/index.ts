@@ -27,13 +27,13 @@ export function getService(slug: string): ServiceEntry | undefined {
   return allServices.find((s) => s.slug === slug);
 }
 
-export function getCategory(slug: CategorySlug): ServiceEntry {
+export function getCategory(slug: string): ServiceEntry {
   const c = categoryServices.find((s) => s.slug === slug);
   if (!c) throw new Error(`Unknown service category: ${slug}`);
   return c;
 }
 
-export function servicesInCategory(slug: CategorySlug): ServiceEntry[] {
+export function servicesInCategory(slug: string): ServiceEntry[] {
   return detailServices.filter((s) => s.category === slug);
 }
 

@@ -5,6 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import CTABand from '../../components/CTABand.astro';
 import { portfolioCategories, projectsByCategory } from '../../data/projects';
 import { breadcrumbSchema, webPageSchema, abs } from '../../lib/schema';
+import { ogImagePath } from '../../lib/images';
 
 export function getStaticPaths() {
   return portfolioCategories.map((cat) => ({
@@ -36,13 +37,13 @@ const ld = [
       '@type': 'CreativeWork',
       name: p.title,
       description: p.summary,
-      ...(p.image ? { image: abs(p.image) } : {}),
+      ...(p.image ? { image: abs(ogImagePath(p.image)) } : {}),
     })),
   },
 ];
 ---
 
-<BaseLayout title={`${cat.title} | Portfolio`} description={`${cat.intro} Documented projects from Brothers Entertainment.`} path={path} jsonLd={ld}>
+<BaseLayout title={`${cat.title} | Portfolio`} description={`${cat.intro} Selected projects from Brothers Entertainment.`} path={path} jsonLd={ld}>
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={crumbs} />
@@ -54,8 +55,7 @@ const ld = [
         </div>
         <div class="page-hero-aside">
           <strong>{list.length} {list.length === 1 ? 'project' : 'projects'} in this category</strong>
-          Every entry is taken from the official company profile. Projects with an original photograph open in a larger
-          view when clicked.
+          Each entry describes a specific assignment. Projects with a photograph open in a larger view when clicked.
         </div>
       </div>
     </div>

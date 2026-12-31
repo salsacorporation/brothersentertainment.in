@@ -12,13 +12,12 @@ function isActive(href: string): boolean {
   return path === h || path.startsWith(h);
 }
 const servicesActive = path.startsWith('/services/');
-const portfolioActive = path.startsWith('/portfolio/');
 ---
 
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Brothers Entertainment — home">
-      <img src={site.logo} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} fetchpriority="high" />
+      <img src={site.logo} srcset={`${site.logo} 1x, ${site.logo2x} 2x`} width={site.logoWidth} height={site.logoHeight} alt={site.logoAlt} fetchpriority="high" />
     </a>
 
     <nav class="main-nav" aria-label="Primary">

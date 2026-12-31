@@ -5,6 +5,7 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import CTABand from '../../components/CTABand.astro';
 import { projects, portfolioCategories, categoryLabel } from '../../data/projects';
 import { breadcrumbSchema, webPageSchema, abs } from '../../lib/schema';
+import { ogImagePath } from '../../lib/images';
 
 const crumbs = [
   { name: 'Home', href: '/' },
@@ -41,7 +42,7 @@ const ld = [
       '@type': 'CreativeWork',
       name: p.title,
       description: p.summary,
-      ...(p.image ? { image: abs(p.image) } : {}),
+      ...(p.image ? { image: abs(ogImagePath(p.image)) } : {}),
     })),
   },
 ];
@@ -62,13 +63,13 @@ const ld = [
           <h1>Work that tells the story.</h1>
           <p class="lead">
             Films, events, streams, animation, photography and digital campaigns delivered for institutions, campaigns
-            and product brands. Every project below is drawn from the Brothers Entertainment company profile.
+            and product brands. Every project below is part of the Brothers Entertainment portfolio.
           </p>
         </div>
         <div class="page-hero-aside">
-          <strong>{projects.length} documented projects</strong>
-          Filter by category, or search by project or organisation. Projects with an original photograph can be opened
-          in a larger view.
+          <strong>{projects.length} projects</strong>
+          Filter by category, or search by project or organisation. Projects with a photograph can be opened in a
+          larger view.
         </div>
       </div>
     </div>

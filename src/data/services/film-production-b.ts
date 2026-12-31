@@ -12,8 +12,8 @@ export const filmProductionB: ServiceEntry[] = [
     metaTitle: 'Short Film Production Services | Brothers Entertainment',
     metaDescription:
       'Short film production by Brothers Entertainment: story development, casting, filming and post-production for narrative, campaign and social short films.',
-    image: categoryImages.hero,
-    imageAlt: 'A camera operator filming a scene on a misty location set with production lighting.',
+    image: '/images/services/short-films-1200.jpg',
+    imageAlt: 'A film crew on a studio set adjusting a lit cinema camera.',
     intro: [
       'A short film can say a great deal in a few minutes. Brothers Entertainment develops and produces short films for social campaigns, brand storytelling and creative showcases.',
       'Every short film is treated as a complete narrative project, with a tight script, well-chosen locations and a finish that makes the limited running time work in its favour.',
@@ -81,8 +81,8 @@ export const filmProductionB: ServiceEntry[] = [
     metaTitle: 'Music Video Production Services | Brothers Entertainment',
     metaDescription:
       'Music video production by Brothers Entertainment: concept development, filming, choreography coordination, editing and colour grading for music releases.',
-    image: categoryImages.film,
-    imageAlt: 'A production crew filming on a bright studio set with a cinema camera on a tripod.',
+    image: '/images/services/music-videos-1200.jpg',
+    imageAlt: 'A music video set lit in deep blue with a camera and a performer on a soundstage.',
     intro: [
       'A music video turns a song into a visual experience. Brothers Entertainment produces music videos for artists, labels and promotional releases, building a visual concept that matches the mood and rhythm of the track.',
       'The work can be a performance-led video, a narrative story or a stylised visual piece, filmed on a set, on location or a combination of both.',
@@ -150,8 +150,8 @@ export const filmProductionB: ServiceEntry[] = [
     metaTitle: '2D, 3D & Stop-Motion Animation Services | Brothers Entertainment',
     metaDescription:
       'Animation services from Brothers Entertainment: 2D animation, 3D animation and stop-motion production for product explainers, technical films and campaigns.',
-    image: categoryImages.animation,
-    imageAlt: 'An animation and editing suite with a large monitor showing a timeline and colourful 3D animation viewports.',
+    image: '/images/services/animation-1200.jpg',
+    imageAlt: 'An animator at a workstation with monitors showing a 3D scene and an editing viewport.',
     intro: [
       'Animation can show what a camera cannot: how a product works, what happens inside a process, or what a future looks like. Brothers Entertainment produces 2D animation, 3D animation and stop-motion films for corporates, institutions and product campaigns.',
       'The animation work sits inside the same production team as live action, so animated sequences can be combined with filmed footage in a single film.',

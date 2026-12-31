@@ -12,8 +12,8 @@ export const categoryServices: ServiceEntry[] = [
     metaTitle: 'Film Production Services | Brothers Entertainment, Gurugram & Lucknow',
     metaDescription:
       'Film production services from Brothers Entertainment: advertising films, corporate films, documentary films, short films, music videos and 2D/3D animation.',
-    image: categoryImages.film,
-    imageAlt: 'A film crew on a bright production set with a cinema camera on a tripod and studio lighting.',
+    image: '/images/services/category-film-production-1200.jpg',
+    imageAlt: 'A film crew working with a cinema camera rig on a bright production set.',
     focus: 'film production company, video production services, corporate film production, documentary film production, advertising film production',
     intro: [
       'Brothers Entertainment produces films that carry a clear message and hold attention. The work covers advertising films, corporate films, documentary films, short films, music videos and animation, produced from the first idea through to the final master.',
@@ -83,8 +83,8 @@ export const categoryServices: ServiceEntry[] = [
     metaTitle: 'Event Management Company | Event Production & Fabrication | Brothers Entertainment',
     metaDescription:
       'Event management from Brothers Entertainment: event design, planning, stage and backdrop fabrication, corporate events, conferences, festivals, launches and live streaming.',
-    image: categoryImages.event,
-    imageAlt: 'A corporate conference stage with a wide screen, stage lighting and a seated audience in a hotel ballroom.',
+    image: '/images/services/category-event-management-1200.jpg',
+    imageAlt: 'A festival stage lit with beams of light and large LED screens above the crowd.',
     focus: 'event management company, event production, event fabrication, event management in Gurugram, event management in Lucknow',
     intro: [
       'Brothers Entertainment plans and executes events from the first concept to the final guest leaving the venue. The work covers corporate events, conferences, summits, festivals, product launches, alumni events and exhibitions.',
@@ -155,8 +155,8 @@ export const categoryServices: ServiceEntry[] = [
     metaTitle: 'Branding & Digital Marketing Services | Brothers Entertainment',
     metaDescription:
       'Branding and marketing services from Brothers Entertainment: brand development, creative identity, campaign visuals, website development, e-commerce and digital marketing.',
-    image: categoryImages.brand,
-    imageAlt: 'A creative studio desk with colour swatch fans, printed brand mockups and a laptop showing a design layout.',
+    image: '/images/services/branding-desk-1100.jpg',
+    imageAlt: 'A creative studio desk with colour swatches, printed brand layouts and a laptop.',
     focus: 'branding services, digital marketing services',
     intro: [
       'Branding and marketing at Brothers Entertainment connects creative production with communication. The team builds brand identity, designs campaign visuals and produces the films, photographs and digital content that carry a message to its audience.',
@@ -227,7 +227,7 @@ export const categoryServices: ServiceEntry[] = [
     metaTitle: 'Product Photography, Videography & Product Launch Services | Brothers Entertainment',
     metaDescription:
       'Product launches and promotions from Brothers Entertainment: product photography, product videos, promotional films, model shoots, 2D and 3D product animation and launch events.',
-    image: categoryImages.product,
+    image: '/images/services/product-studio-1100.jpg',
     imageAlt: 'A product photography studio with a cosmetic bottle on a white sweep, softbox lights and a camera on a tripod.',
     focus: 'product photography, product videography, product launch services',
     intro: [

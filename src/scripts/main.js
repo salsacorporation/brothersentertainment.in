@@ -231,6 +231,9 @@ async function copyText(text) {
 
 function initCopyButtons() {
   $$('[data-copy]').forEach((btn) => {
+    // Copy buttons are shipped hidden and are shown only once the handler is ready,
+    // so they never appear as dead controls when JavaScript is unavailable.
+    btn.hidden = false;
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy') || '';
       const ok = await copyText(value);
@@ -318,7 +321,7 @@ function initLightbox() {
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <figure>
-        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1" />
         <figcaption>
           <strong data-lb-title></strong>
           <span data-lb-caption></span>
@@ -440,7 +443,9 @@ function initProcessTabs() {
 /* ---------------- contact: project brief composer ---------------- */
 function initBriefComposer() {
   const form = $('#brief-form');
-  if (!form) return;
+  const composer = $('#brief-composer');
+  const fallback = $('#composer-fallback');
+  if (!form || !composer) return;
   const status = $('#form-status');
   const openMail = $('#open-email-app');
   const copyBtn = $('#copy-brief');
@@ -455,7 +460,25 @@ function initBriefComposer() {
     description: $('#bf-description'),
   };
   const mailtoBase = form.getAttribute('data-mailto') || 'info@brothersentertainment.in';
-  let composed = null;
+  // Many desktop mail clients cap mailto links at about 2000 characters. Longer briefs
+  // are handled through the copy-to-clipboard route instead.
+  const MAILTO_LIMIT = 1800;
+
+  const setStatus = (kind, message) => {
+    if (!status) return;
+    status.className = 'form-status' + (kind ? ` ${kind}` : '');
+    status.textContent = message || '';
+  };
+
+  // Any change to any field invalidates the prepared draft and its link, so an old
+  // version of the brief can never be opened by mistake.
+  const invalidate = () => {
+    if (openMail) {
+      openMail.removeAttribute('href');
+      openMail.classList.add('is-disabled');
+    }
+    if (status && status.classList.contains('ok')) setStatus('', '');
+  };
 
   const setError = (el, message) => {
     const err = $(`#${el.id}-error`);
@@ -518,78 +541,111 @@ function initBriefComposer() {
     return `mailto:${mailtoBase}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
   };
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  // Build and validate the draft from the current field values.
+  const prepare = () => {
     const errors = validate();
     if (errors.length) {
-      if (status) {
-        status.className = 'form-status warn';
-        status.textContent = `Please complete ${errors.length} field${errors.length > 1 ? 's' : ''} marked below before preparing your email.`;
-      }
+      setStatus('warn', `Please complete ${errors.length} field${errors.length > 1 ? 's' : ''} marked below before preparing your email.`);
       errors[0].focus();
-      return;
+      return false;
     }
-    composed = { mailto: buildMailto(), text: buildText() };
+    const mailto = buildMailto();
+    if (mailto.length > MAILTO_LIMIT) {
+      if (openMail) {
+        openMail.removeAttribute('href');
+        openMail.classList.add('is-disabled');
+      }
+      setStatus(
+        'warn',
+        'Your project brief is ready, but it is too long for some email applications to open from a link. Use “Copy Project Brief” and paste it into a new email to ' + mailtoBase + '.'
+      );
+      return true;
+    }
     if (openMail) {
-      openMail.setAttribute('href', composed.mailto);
-      openMail.removeAttribute('aria-disabled');
+      openMail.setAttribute('href', mailto);
       openMail.classList.remove('is-disabled');
     }
-    if (status) {
-      status.className = 'form-status ok';
-      status.textContent =
-        'Your project brief is ready. Nothing has been sent yet. Select “Open Email App” to send it from your own email application, or copy the brief and email it to info@brothersentertainment.in.';
+    setStatus(
+      'ok',
+      'Your project brief is ready. Nothing has been sent yet. Select “Open Email App” to send it from your own email application, or copy the brief and email it to ' + mailtoBase + '.'
+    );
+    return true;
+  };
+
+  // The form is never submitted to the website server. This handler only prepares an email.
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (prepare() && openMail) openMail.focus();
+  });
+
+  // Enter inside a single-line field must not trigger a submission or navigation.
+  form.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (e.key === 'Enter' && t instanceof HTMLElement && t.tagName !== 'TEXTAREA' && t.tagName !== 'BUTTON' && t.tagName !== 'A') {
+      e.preventDefault();
     }
-    if (openMail) openMail.focus();
   });
 
   if (openMail) {
-    openMail.addEventListener('click', (e) => {
-      if (!openMail.getAttribute('href') || openMail.getAttribute('href') === '#') {
+    openMail.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        const errors = validate();
-        if (errors.length) {
-          if (status) {
-            status.className = 'form-status warn';
-            status.textContent = 'Please complete the marked fields first. Then you can open your email app with the brief filled in.';
-          }
-          errors[0].focus();
-          return;
-        }
-        composed = { mailto: buildMailto(), text: buildText() };
-        openMail.setAttribute('href', composed.mailto);
-        window.location.href = composed.mailto;
+        openMail.click();
+      }
+    });
+    openMail.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Always rebuild from the current field values, then validate the current data.
+      const errors = validate();
+      if (errors.length) {
+        setStatus('warn', 'Please complete the marked fields first. Then you can open your email app with the brief filled in.');
+        errors[0].focus();
         return;
       }
-      if (status) {
-        status.className = 'form-status';
-        status.textContent =
-          'Your email application should now open with the brief filled in. Press Send there to deliver it. If nothing opened, copy the brief and email it to info@brothersentertainment.in.';
+      const mailto = buildMailto();
+      if (mailto.length > MAILTO_LIMIT) {
+        setStatus(
+          'warn',
+          'Your brief is too long for a mailto link in some email applications. Use “Copy Project Brief” and paste it into a new email to ' + mailtoBase + '.'
+        );
+        return;
       }
-      // let the default mailto navigation proceed
+      openMail.setAttribute('href', mailto);
+      setStatus(
+        '',
+        'Your email application should now open with the brief filled in. Press Send there to deliver it. If nothing opened, copy the brief and email it to ' + mailtoBase + '.'
+      );
+      window.location.href = mailto;
     });
   }
 
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
+      const errors = validate();
       const text = buildText();
       const ok = await copyText(text);
-      if (status) {
-        status.className = `form-status ${ok ? 'ok' : 'warn'}`;
-        status.textContent = ok
-          ? 'Project brief copied. Paste it into an email to info@brothersentertainment.in to send it. Nothing has been sent yet.'
-          : 'Could not copy automatically. Please select the text in the fields and copy it manually.';
+      if (ok) {
+        setStatus(
+          errors.length ? 'warn' : 'ok',
+          (errors.length ? 'Some required fields are still empty. ' : '') +
+            'Project brief copied. Paste it into an email to ' + mailtoBase + ' to send it. Nothing has been sent yet.'
+        );
+      } else {
+        setStatus('warn', 'Could not copy automatically. Please select the text in the fields and copy it manually.');
       }
       showToast(ok ? 'Project brief copied' : 'Copy failed — please copy manually');
     });
   }
 
-  // clear an error as soon as the visitor fixes the field
+  // Any edit clears the field error and invalidates the prepared draft.
   Object.values(fields).forEach((el) => {
     if (!el) return;
-    el.addEventListener('input', () => {
+    const onEdit = () => {
       if (el.getAttribute('aria-invalid') === 'true') setError(el, '');
-    });
+      invalidate();
+    };
+    el.addEventListener('input', onEdit);
+    el.addEventListener('change', onEdit);
   });
 
   // Prefill the service dropdown from ?service= links
@@ -599,6 +655,10 @@ function initBriefComposer() {
     const match = Array.from(fields.service.options).find((o) => o.value === svc);
     if (match) fields.service.value = svc;
   }
+
+  // All handlers are registered. Only now show the composer and hide the static fallback.
+  if (fallback) fallback.hidden = true;
+  composer.hidden = false;
 }
 
 /* ---------------- project gallery (detail pages: prev/next anchors) ---------------- */

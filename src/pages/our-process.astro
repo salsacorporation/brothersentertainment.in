@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CTABand from '../components/CTABand.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { generalProcess, processTracks } from '../data/process';
 import { breadcrumbSchema, webPageSchema } from '../lib/schema';
 
@@ -58,7 +59,7 @@ const ld = [
             are kept informed and asked for approval at the points where it matters.
           </p>
           <figure class="media-figure media-figure--wide" style="margin-top:1.8rem;aspect-ratio:16/10">
-            <img src="/images/services/film-set.jpg" alt="A film crew planning a shot on a bright production set with a cinema camera and lighting." width="1100" height="594" loading="lazy" decoding="async" />
+            <ResponsiveImage src="/images/services/film-set-1100.jpg" sizes="(max-width: 900px) 92vw, 560px" alt="A film crew with a cinema camera on a tripod and softbox lights in a bright studio." width={1100} height={594} loading="lazy" />
           </figure>
         </div>
         <ol class="timeline" data-reveal-group>
@@ -166,7 +167,7 @@ const ld = [
           <p>Creative choices are made with the agreed budget in view. Where a stronger option costs more, the trade-off is explained clearly.</p>
         </div>
         <div class="feature">
-          <h3>Documented handover</h3>
+          <h3>Clear handover</h3>
           <p>Final files, formats and source materials agreed in the scope are handed over in an organised way at delivery.</p>
         </div>
       </div>

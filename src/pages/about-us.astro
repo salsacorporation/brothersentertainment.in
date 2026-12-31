@@ -34,15 +34,15 @@ const ld = [
   title="About Us — Production & Event Management Company"
   description="Learn about Brothers Entertainment, a creative production and event management company with more than ten years of expertise in films, events, branding and promotions."
   path="/about-us/"
-  image="/images/general/hero-cinema.jpg"
-  imageAlt="A camera operator filming a scene on location with production lighting."
+  image="/images/general/about-studio-1200.jpg"
+  imageAlt="A camera operator filming a presenter on a bright studio set."
   jsonLd={ld}
 >
-  <section class="page-hero page-hero--image" style="--hero-img: url('/images/general/hero-cinema.jpg')">
+  <section class="page-hero page-hero--split">
     <div class="container">
       <Breadcrumbs items={crumbs} />
       <div class="page-hero-grid">
-        <div>
+        <div class="page-hero-copy">
           <span class="eyebrow">About Us</span>
           <h1>We turn ideas into films, events and experiences.</h1>
           <p class="lead">
@@ -50,11 +50,24 @@ const ld = [
             We raise the bar in video production and event management, and we treat every brief as a story worth
             telling well.
           </p>
+          <p class="page-hero-note">
+            <strong>Gurugram · Lucknow</strong> · Corporate and registered offices, with projects delivered at client
+            locations across India.
+          </p>
         </div>
-        <div class="page-hero-aside">
-          <strong>Gurugram · Lucknow</strong>
-          Corporate and registered offices, with projects delivered at client locations across India.
-        </div>
+        <figure class="page-hero-media">
+          <img
+            src="/images/general/about-studio-1200.jpg"
+            srcset="/images/general/about-studio-480.jpg 480w, /images/general/about-studio-800.jpg 800w, /images/general/about-studio-1200.jpg 1200w"
+            sizes="(max-width: 900px) 92vw, 560px"
+            alt="A camera operator filming a presenter on a bright studio set with a large monitor in view."
+            width="1200"
+            height="750"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
       </div>
     </div>
   </section>

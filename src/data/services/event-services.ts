@@ -12,8 +12,8 @@ export const eventServices: ServiceEntry[] = [
     metaTitle: 'Event Design & Execution Services | Brothers Entertainment',
     metaDescription:
       'Event design and execution by Brothers Entertainment: event concept, stage design, planning, coordination and on-ground execution for conferences, festivals and corporate events.',
-    image: categoryImages.event,
-    imageAlt: 'A conference stage with a wide LED screen, stage lighting and seated delegates in a decorated ballroom.',
+    image: '/images/services/event-design-execution-1200.jpg',
+    imageAlt: 'A speaker presenting on a conference stage with a large screen and stage lighting.',
     intro: [
       'Brothers Entertainment designs and executes events end to end. From the first concept discussion to the closing moment, the team handles the design, the planning, the coordination and the on-ground execution.',
       'The work spans corporate events, conferences, summits, festivals, alumni meets, award ceremonies and public programmes, delivered with attention to both the large picture and the smallest detail.',
@@ -83,8 +83,8 @@ export const eventServices: ServiceEntry[] = [
     metaTitle: 'Event Fabrication & Exhibition Stall Design | Brothers Entertainment',
     metaDescription:
       'Event fabrication by Brothers Entertainment: stage and backdrop fabrication, exhibition stall design and fabrication, signage and on-site installation.',
-    image: categoryImages.brand,
-    imageAlt: 'A design desk with colour swatches, printed layout sheets and a laptop used for fabrication planning.',
+    image: '/images/services/event-fabrication-1200.jpg',
+    imageAlt: 'A clean white exhibition stand and counter built for a trade show.',
     intro: [
       'A design only works when it is built correctly. Brothers Entertainment designs and fabricates event stages, backdrops, exhibition stalls, entrance arches, signage and display elements, then installs them on site.',
       'The fabrication service covers the full journey: concept sketch, design drawing, material selection, production and on-site finishing.',
@@ -153,8 +153,8 @@ export const eventServices: ServiceEntry[] = [
     metaTitle: 'Live Streaming Services for Events & Conferences | Brothers Entertainment',
     metaDescription:
       'Live streaming services by Brothers Entertainment: multi-camera production, live vision mixing, streaming and recordings for events, summits and programmes.',
-    image: categoryImages.streaming,
-    imageAlt: 'A live streaming control setup with video cameras on tripods, a mixing desk and monitors showing the stage feed.',
+    image: '/images/services/live-streaming-1200.jpg',
+    imageAlt: 'A close view of a vision mixing console and monitor wall used for live production.',
     intro: [
       'Live streaming extends an event to everyone who cannot be in the room. Brothers Entertainment provides multi-camera live streaming for conferences, summits, institutional programmes and corporate events.',
       'The team sets up the cameras, the audio feed and the vision mixer, streams the programme live and also records a clean version for later use.',

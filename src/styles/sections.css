@@ -99,15 +99,14 @@
   height: 100%;
   object-fit: cover;
   object-position: 58% 50%;
-  transform: scale(1.04);
-  animation: hero-zoom 1.6s var(--ease-out) both;
+  animation: hero-zoom 1.4s var(--ease-out) both;
 }
 @keyframes hero-zoom {
   from {
-    transform: scale(1.12);
+    transform: scale(1.06);
   }
   to {
-    transform: scale(1.04);
+    transform: none;
   }
 }
 .hero-accent {
@@ -228,44 +227,50 @@
   padding: clamp(2.6rem, 5vw, 4.6rem) 0 clamp(2.4rem, 5vw, 4.2rem);
   overflow: clip;
 }
-.page-hero--image {
-  background: #1d1f22;
-  border-bottom: 0;
-  color: #fff;
-  padding-bottom: clamp(2.8rem, 6vw, 5.6rem);
+/* Light, editorial split hero for service and about pages: full-colour photograph in a
+   clean frame beside the text. No dark overlay, no transparency on the image. */
+.page-hero--split {
+  padding-bottom: clamp(2.6rem, 5vw, 4.6rem);
 }
-.page-hero--image::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--hero-img);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.34;
-  filter: saturate(0.85);
+.page-hero--split .page-hero-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(1.8rem, 4.5vw, 4.2rem);
 }
-.page-hero--image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(22, 23, 26, 0.92) 8%, rgba(22, 23, 26, 0.62) 60%, rgba(22, 23, 26, 0.35) 100%);
+.page-hero-copy .tag {
+  margin-bottom: 0.9rem;
 }
-.page-hero--image .container {
-  position: relative;
-  z-index: 1;
+.page-hero-note {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 52ch;
 }
-.page-hero--image h1,
-.page-hero--image .lead {
-  color: #fff;
+.page-hero-note strong {
+  color: var(--ink);
+  font-family: var(--font-display);
 }
-.page-hero--image .lead {
-  color: #d9d5d1;
+.page-hero-media {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #eceae7;
+  box-shadow: var(--shadow-md);
 }
-.page-hero--image .eyebrow {
-  color: #f0b9b9;
+.page-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.page-hero--image .eyebrow::before {
-  background: #f0b9b9;
+@media (max-width: 900px) {
+  .page-hero--split .page-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-hero-media {
+    order: 2;
+  }
 }
 .page-hero-grid {
   display: grid;
@@ -286,10 +291,6 @@
   padding-left: 1.4rem;
   font-size: 0.95rem;
   color: var(--muted);
-}
-.page-hero--image .page-hero-aside {
-  color: #cfcbc7;
-  border-left-color: #e58b8b;
 }
 .page-hero-aside strong {
   display: block;
@@ -342,13 +343,6 @@
   color: var(--ink-2);
   font-weight: 600;
 }
-.page-hero--image .breadcrumbs,
-.page-hero--image .breadcrumbs a {
-  color: #c8c3be;
-}
-.page-hero--image .breadcrumbs [aria-current='page'] {
-  color: #fff;
-}
 
 /* ============================================================
    Cards & service layouts
@@ -382,7 +376,7 @@
   transition: transform 0.7s var(--ease);
 }
 .card:hover .card-media img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 .card-body {
   padding: 1.4rem 1.45rem 1.55rem;
@@ -430,7 +424,6 @@
   color: var(--ink-2);
   background: var(--soft);
 }
-.page-hero--image .tag,
 .section--dark .tag {
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
@@ -473,7 +466,7 @@
   transition: opacity var(--dur-2);
 }
 .showcase-item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 .showcase-item:hover::after {
   background: linear-gradient(180deg, rgba(18, 19, 22, 0.12) 10%, rgba(18, 19, 22, 0.9) 100%);
@@ -575,7 +568,7 @@
   transition: transform 0.7s var(--ease);
 }
 .project-card:hover .project-thumb img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 .project-thumb--text {
   display: flex;
@@ -714,7 +707,7 @@ html:not(.js) .no-js-note {
 }
 .lightbox-inner {
   position: relative;
-  width: min(1040px, 100%);
+  width: min(840px, 100%);
   transform: scale(0.97);
   transition: transform var(--dur-2) var(--ease);
 }
@@ -1418,6 +1411,9 @@ html:not(.js) .no-js-note {
 }
 .field-error:empty {
   display: none;
+}
+.btn.is-disabled {
+  opacity: 0.55;
 }
 .form-actions {
   display: flex;

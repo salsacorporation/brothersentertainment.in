@@ -12,8 +12,8 @@ export const productLaunchesA: ServiceEntry[] = [
     metaTitle: 'Product Photography Services | Studio & Lifestyle Shoots | Brothers Entertainment',
     metaDescription:
       'Product photography by Brothers Entertainment: studio product shots, lifestyle and model product photography, retouching and image sets for e-commerce, print and campaigns.',
-    image: categoryImages.product,
-    imageAlt: 'A studio product photography setup with a cosmetic bottle on a white sweep, softboxes and a camera on a tripod.',
+    image: '/images/services/product-photography-1200.jpg',
+    imageAlt: 'A photographer taking a close-up photograph of a cosmetic product in the studio.',
     intro: [
       'Product photography has to make the product look clear, accurate and desirable. Brothers Entertainment photographs products in a controlled studio setting and in lifestyle contexts, for e-commerce listings, catalogues, advertising and social media.',
       'Each shoot is planned around the product’s key features: the pack design, the label, the texture, the colour and the way the product is used.',
@@ -82,8 +82,8 @@ export const productLaunchesA: ServiceEntry[] = [
     metaTitle: 'Product Videography & Product Video Production | Brothers Entertainment',
     metaDescription:
       'Product videography by Brothers Entertainment: product videos, demonstration films, promotional product films and social cut-downs for launches and campaigns.',
-    image: categoryImages.clapper,
-    imageAlt: 'A film clapperboard on a clean tabletop, ready for a product video shoot.',
+    image: '/images/services/product-videography-1200.jpg',
+    imageAlt: 'A small crew filming a product on a tabletop set with studio lighting.',
     intro: [
       'A product video lets the buyer see the product in motion: how it looks, how it works and how it is used. Brothers Entertainment produces product videos and demonstration films for launches, e-commerce pages and social media campaigns.',
       'The work includes studio product videos, demonstration films and promotional films that can be combined with model shots and animation.',

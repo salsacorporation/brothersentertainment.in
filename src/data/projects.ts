@@ -1,6 +1,5 @@
-// Portfolio inventory. Every entry is taken from the "Major Projects" pages
-// of the official Brothers Entertainment company profile.
-// Only projects with an original photograph from the profile carry an image.
+// Portfolio inventory of Brothers Entertainment assignments.
+// Only projects with a genuine project photograph carry an image.
 
 export type ProjectCategory =
   | 'films'
@@ -86,7 +85,7 @@ export const projects: Project[] = [
     client: 'International Cooperative Alliance',
     summary: 'A film produced for the International Cooperative Alliance, built around the question “What If”.',
     detail:
-      'The International Cooperative Alliance works to promote the cooperative model worldwide. This film was produced for the Alliance as a storytelling piece, developed from concept and scripting through filming and post-production.',
+      'The International Cooperative Alliance promotes the cooperative model worldwide. Brothers Entertainment produced this film for the Alliance as a storytelling piece built around the question “What If”.',
     categories: ['films'],
     featured: true,
   },
@@ -106,7 +105,7 @@ export const projects: Project[] = [
     client: 'Namaste India',
     summary: 'A campaign film produced for the Namaste India Independence Day campaign, featuring a brand film with a young child as the central character.',
     detail:
-      'The Namaste India Independence Day campaign film was produced with a strong patriotic theme. The visual treatment combined a child in uniform with product placement, creating a campaign film suited to the Independence Day period. The photograph from the shoot is part of the original company profile.',
+      'Brothers Entertainment produced this Independence Day campaign film for Namaste India. The shoot featured a child in uniform beside the Namaste India product pack, giving the campaign a clear seasonal and patriotic setting.',
     categories: ['films'],
     image: '/images/projects/namaste-india.jpg',
     imageAlt: 'A child in uniform saluting beside a Namaste India product pack in the Independence Day campaign film.',
@@ -132,7 +131,7 @@ export const projects: Project[] = [
     client: 'NCC Event 2021',
     summary: 'A documentary film produced for NCC Event 2021 on the life of Shri Amit Shah, Union Home and Cooperative Minister.',
     detail:
-      'The film was produced for NCC Event 2021 and presents the life and journey of Shri Amit Shah. It is a biographical documentary build, using archival-style visuals and on-screen chapters.',
+      'Brothers Entertainment produced this biographical documentary for NCC Event 2021. The film presents the life and public journey of Shri Amit Shah.',
     categories: ['films', 'documentaries'],
     image: '/images/projects/ncc-event-2021.jpg',
     imageAlt: 'A title card from the documentary film showing a portrait of Shri Amit Shah with his name and date of birth.',
@@ -145,7 +144,7 @@ export const projects: Project[] = [
     client: 'Rural Voice',
     summary: 'Complete event execution for Rural Voice of India, including stage, backdrop, seating and event coordination.',
     detail:
-      'Brothers Entertainment handled the complete event for Rural Voice of India. The assignment covered stage production, backdrop design, seating layout, stage decor and on-ground coordination for speakers and guests.',
+      'Brothers Entertainment handled the complete event for Rural Voice of India, including stage production, backdrop design, stage decor and on-ground coordination for speakers and guests.',
     categories: ['events'],
     image: '/images/projects/rural-voice.jpg',
     imageAlt: 'A conference stage for Rural Voice of India with a backdrop banner, podium, seated speakers and traditional lamp.',
@@ -158,7 +157,7 @@ export const projects: Project[] = [
     client: 'IIMCAA',
     summary: 'Complete event execution and audiovisual production for the IIMCAA Annual Alumni Meet.',
     detail:
-      'The IIMCAA Annual Alumni Meet was delivered as a complete event and AV assignment. The work included stage design, screen content, audiovisual production and event execution for the alumni gathering.',
+      'Brothers Entertainment delivered the IIMCAA Annual Alumni Meet as a complete event and audiovisual assignment, including stage setup, screen content, audiovisual production and on-ground event execution.',
     categories: ['events', 'live-streaming'],
     image: '/images/projects/iimcaa.jpg',
     imageAlt: 'A group of alumni and guests on stage in front of a large event backdrop for the IIMCAA Annual Alumni Meet.',
@@ -171,7 +170,7 @@ export const projects: Project[] = [
     client: 'Population Foundation of India',
     summary: 'Multiple live streaming assignments produced for the Population Foundation of India.',
     detail:
-      'Brothers Entertainment delivered multiple live streaming assignments for the Population Foundation of India, using a multi-camera setup to stream programme sessions to online audiences.',
+      'Brothers Entertainment delivered multiple live streaming assignments for the Population Foundation of India, streaming programme sessions to online audiences.',
     categories: ['live-streaming'],
     page: false,
   },
@@ -199,7 +198,7 @@ export const projects: Project[] = [
     client: 'Dhauladhar Festival',
     summary: 'Complete event execution for the Dhauladhar Festival, including planning, stage production and on-ground coordination.',
     detail:
-      'Brothers Entertainment delivered the complete event for the Dhauladhar Festival, covering event planning, stage and venue production, and execution across festival activities.',
+      'Brothers Entertainment delivered the complete event for the Dhauladhar Festival, covering event planning, stage and venue production, and on-ground execution.',
     categories: ['events'],
   },
   {
@@ -208,7 +207,7 @@ export const projects: Project[] = [
     client: 'IFFCO',
     summary: 'A corporate film produced for IFFCO, presenting the cooperative and its work.',
     detail:
-      'The IFFCO corporate film presents the organisation, its cooperative structure and its work with farmers. The film was produced from concept through filming and post-production.',
+      'Brothers Entertainment produced this corporate film for IFFCO. It presents the cooperative organisation and its work with farmers.',
     categories: ['films', 'corporate-films'],
   },
   {
@@ -226,7 +225,7 @@ export const projects: Project[] = [
     client: 'IFFCO',
     summary: 'A 3D animation film explaining nano fertilizer technology and its application.',
     detail:
-      'This project used 3D animation to explain nano fertilizer at a molecular and technical level, making the product story clear for a broad farming audience.',
+      'This project used 3D animation to explain nano fertilizer technology and its application for a farming audience.',
     categories: ['animation', 'films'],
     featured: true,
   },
@@ -272,7 +271,7 @@ export const projects: Project[] = [
     client: 'Ministry of Cooperation, Government of India',
     summary: 'Multiple live streaming assignments for programmes of the Ministry of Cooperation, Government of India.',
     detail:
-      'Brothers Entertainment provided multiple live streaming assignments for programmes of the Ministry of Cooperation, Government of India. The work covered multi-camera capture and live streaming of official sessions.',
+      'Brothers Entertainment provided multiple live streaming assignments for programmes of the Ministry of Cooperation, Government of India, covering live streaming of official sessions.',
     categories: ['live-streaming'],
   },
   {
@@ -291,7 +290,7 @@ export const projects: Project[] = [
     client: 'Product campaign shoot',
     summary: 'A product shoot with a model for the Naught Gabru range, photographed in a lifestyle setting.',
     detail:
-      'The Naught Gabru product shoot was produced with a model in a lifestyle bathroom setting. The frame shows the product range on the counter with the model and the camera film in the foreground, in one of the original photographs from the company profile.',
+      'Brothers Entertainment produced this product shoot for the Naught Gabru range with a model in a lifestyle bathroom setting. The frame shows the product range on the counter with the model and the camera in the foreground.',
     categories: ['photography'],
     image: '/images/projects/naught-gabru.jpg',
     imageAlt: 'A model at a bathroom counter during the Naught Gabru product shoot, with product bottles and the camera film crew in frame.',

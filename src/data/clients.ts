@@ -82,4 +82,4 @@ export const clients: ClientEntry[] = [
 ];
 
 export const clientNote =
-  'The organisations below appear in documented work from the Brothers Entertainment company profile. Each entry describes the specific assignment only. Listing an organisation does not imply an endorsement, partnership or official affiliation.';
+  'The organisations below appear in work delivered by Brothers Entertainment. Each entry describes the specific assignment only. Listing an organisation does not imply an endorsement, partnership or official affiliation.';

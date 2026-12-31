@@ -1,0 +1,50 @@
+---
+/**
+ * Responsive <picture> built from the WebP + JPEG variants in public/images.
+ * `src` is any published variant URL; the component finds its base and widths.
+ */
+import { imageBase, widthsFor } from '../lib/images';
+
+interface Props {
+  src: string;
+  sizes: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+}
+const {
+  src,
+  sizes,
+  alt,
+  width,
+  height,
+  class: className,
+  loading = 'lazy',
+  fetchpriority,
+  decoding = 'async',
+} = Astro.props;
+
+const base = imageBase(src);
+const widths = widthsFor(src);
+const largest = widths[widths.length - 1];
+const srcset = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+---
+<picture>
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={`${base}-${largest}.jpg`}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchpriority}
+    class={className}
+  />
+</picture>

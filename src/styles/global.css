@@ -480,6 +480,26 @@ strong {
     opacity: 1;
     transform: none;
   }
+  .hero-title .line > span,
+  .hero-copy .lead,
+  .hero-copy .btn-row,
+  .hero-tag,
+  .hero-visual,
+  .hero-chip,
+  .hero-frame img {
+    animation-delay: 0ms !important;
+    opacity: 1 !important;
+  }
+}
+
+/* The hidden attribute must always win over component display rules. */
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive <picture> wrappers should not add a layout box. */
+picture {
+  display: contents;
 }
 
 /* ---------- responsive grid fallbacks ---------- */

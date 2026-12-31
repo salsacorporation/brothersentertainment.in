@@ -33,10 +33,18 @@ import { site } from '../data/site';
 
   <h2>4. Contact enquiries and the project brief composer</h2>
   <p>
-    The project brief composer on the Contact Us page works entirely in your browser. It checks your entries and prepares
-    a message addressed to info@brothersentertainment.in. It does not send the message and does not store it. Nothing is
-    transmitted or saved until you press Send in your own email application. The website does not use browser storage,
-    cookies or a server database to keep the details you type.
+    The project brief composer on the Contact Us page works entirely in your browser and only after its JavaScript has
+    loaded. It checks your entries and prepares a message addressed to info@brothersentertainment.in. It does not send
+    the message, does not store it and does not submit the form to the website server. The form fields do not carry
+    form names and the page never performs a form submission, so the details you type are not added to the page
+    address, browser history, referrer or website request logs. Nothing is transmitted or saved until you press Send in
+    your own email application. The website does not use browser storage, cookies or a server database to keep the
+    details you type.
+  </p>
+  <p>
+    The “Copy Project Brief” control uses your device clipboard only when you select it. If JavaScript is turned off or
+    the script does not load, the composer stays disabled and the page shows a static fallback with the direct email
+    address and telephone number; no form fields are shown or submitted in that case.
   </p>
   <p>
     If you email or call us, we receive the information you choose to share and use it only to respond to your enquiry

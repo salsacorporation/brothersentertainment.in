@@ -12,8 +12,8 @@ export const brandingMarketingB: ServiceEntry[] = [
     metaTitle: 'E-commerce Development Services | Online Store Development | Brothers Entertainment',
     metaDescription:
       'E-commerce development by Brothers Entertainment: online store design and development, product catalogue setup, payment and shipping integration and store launch support.',
-    image: categoryImages.product,
-    imageAlt: 'A product photography setup with a product on a white sweep and studio lighting for an online catalogue.',
+    image: '/images/services/ecommerce-development-1200.jpg',
+    imageAlt: 'A laptop with a miniature shopping cart on a teal background, illustrating online selling.',
     intro: [
       'An online store has to be easy to browse, easy to buy from and true to the brand. Brothers Entertainment develops e-commerce stores for businesses that want to sell online with a professional presence.',
       'The service covers store design, product catalogue setup, payment and shipping configuration, and the product photography needed to make the catalogue look its best.',
@@ -82,8 +82,8 @@ export const brandingMarketingB: ServiceEntry[] = [
     metaTitle: 'Digital Marketing Services | Campaigns & Content | Brothers Entertainment',
     metaDescription:
       'Digital marketing services by Brothers Entertainment: campaign planning, social media creative production, promotional content and digital campaign management for brands and programmes.',
-    image: categoryImages.brand,
-    imageAlt: 'A branding and marketing desk with colour swatches, printed layouts and a laptop showing a design workspace.',
+    image: '/images/services/digital-marketing-1200.jpg',
+    imageAlt: 'A laptop with a campaign planning document and notebook on a desk.',
     intro: [
       'Digital marketing turns a message into reach. Brothers Entertainment plans and produces digital campaigns for brands, institutions and public programmes, using strong creative content and a clear channel plan.',
       'Because creative production sits in the same team, the campaign’s films, photographs, graphics and copy can be produced together and published consistently across platforms.',

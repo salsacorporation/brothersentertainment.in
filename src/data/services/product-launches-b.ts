@@ -12,8 +12,8 @@ export const productLaunchesB: ServiceEntry[] = [
     metaTitle: 'Model Shoot & Lifestyle Product Photography Services | Brothers Entertainment',
     metaDescription:
       'Model shoots by Brothers Entertainment: casting coordination, styling, location and studio model photography for product and lifestyle campaigns.',
-    image: categoryImages.studio,
-    imageAlt: 'A lit studio with a professional light on a stand prepared for a model and product shoot.',
+    image: '/images/services/model-shoots-1200.jpg',
+    imageAlt: 'Three models posing together in front of a studio camera during a model shoot.',
     intro: [
       'A model brings a product into real life. Brothers Entertainment produces model shoots and lifestyle photography that place the product in a setting and a moment the buyer can relate to.',
       'The service covers concept, casting coordination, styling, location and studio photography, and the retouched image set for campaigns, catalogues and social media.',
@@ -81,8 +81,8 @@ export const productLaunchesB: ServiceEntry[] = [
     metaTitle: 'Product Launch Event Planning & Execution | Brothers Entertainment',
     metaDescription:
       'Product launch services by Brothers Entertainment: launch planning, event design, product reveal, stage production, launch films and promotional content.',
-    image: categoryImages.event,
-    imageAlt: 'A launch event stage with a large screen and lighting before an audience begins to arrive.',
+    image: '/images/services/product-launches-1200.jpg',
+    imageAlt: 'An empty launch event stage with dramatic lighting and truss, ready for a product reveal.',
     intro: [
       'A product launch is the moment a product meets its market. Brothers Entertainment plans and executes product launches that present the product clearly, create a memorable reveal and support the campaign that follows.',
       'The launch event is planned together with the product’s creative content: the launch film, product photography, promotional materials and the event stage design.',

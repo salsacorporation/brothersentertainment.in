@@ -12,8 +12,9 @@ export const site = {
   phoneRaw: '+919838556646',
   email: 'info@brothersentertainment.in',
   logo: '/images/brand/logo.png',
-  logoWidth: 639,
-  logoHeight: 102,
+  logo2x: '/images/brand/logo@2x.png',
+  logoWidth: 344,
+  logoHeight: 55,
   logoAlt: 'Brothers Entertainment',
   ogImage: '/images/general/og-image.jpg',
   offices: [

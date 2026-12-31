@@ -36,8 +36,8 @@ const ld = [
           <span class="eyebrow">Contact Us</span>
           <h1>Let’s talk about your project.</h1>
           <p class="lead">
-            Tell us what you want to create — a film, an event, a campaign or a product launch. Share a few details
-            below and prepare your project brief to send by email, or call us directly.
+            Tell us what you want to create — a film, an event, a campaign or a product launch. Prepare a project brief
+            to send by email, or call us directly.
           </p>
         </div>
         <div class="page-hero-aside">
@@ -66,7 +66,7 @@ const ld = [
                   <small>Tap to call</small>
                 </span>
               </a>
-              <button type="button" data-copy={site.phoneRaw} data-copy-label="Phone number copied">
+              <button type="button" data-copy={site.phoneRaw} data-copy-label="Phone number copied" hidden>
                 <span class="icon" aria-hidden="true">
                   <svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4.5H5.6C4.7 4.5 4 5.2 4 6.1V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </span>
@@ -84,7 +84,7 @@ const ld = [
                   <small>Tap to open your email app</small>
                 </span>
               </a>
-              <button type="button" data-copy={site.email} data-copy-label="Email address copied">
+              <button type="button" data-copy={site.email} data-copy-label="Email address copied" hidden>
                 <span class="icon" aria-hidden="true">
                   <svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4.5H5.6C4.7 4.5 4 5.2 4 6.1V13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </span>
@@ -112,97 +112,122 @@ const ld = [
           <div class="contact-card" style="background:var(--off-white)">
             <h3>How enquiries are handled</h3>
             <p style="color:var(--muted);font-size:0.92rem;margin:0">
-              This website does not send or store your enquiry. The brief composer below prepares a message in your own
-              email application, and nothing is sent until you press Send there. You can also call or email directly.
+              This website does not send, transmit or store your enquiry. The brief composer prepares a message in your
+              own email application, and nothing is sent until you press Send there. The form never submits to the
+              website server, so the details you type do not appear in the page address or browser history. You can
+              also call or email directly at any time.
             </p>
           </div>
         </div>
 
-        <!-- Right: brief composer -->
+        <!-- Right: safe fallback (no JavaScript) + brief composer (enabled by JavaScript only) -->
         <div class="form-card">
-          <h2 style="font-size:1.5rem;margin-bottom:0.4rem">Prepare your project brief</h2>
-          <p style="color:var(--muted);font-size:0.94rem;margin-bottom:1.4rem">
-            Fill in the details below. The composer checks your entries, then prepares an email to
-            <strong>{site.email}</strong>. Fields marked <span style="color:var(--red)">*</span> are required.
-          </p>
-          <form id="brief-form" data-mailto={site.email} novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="bf-name">Full name <span class="req" aria-hidden="true">*</span></label>
-                <input id="bf-name" name="name" type="text" autocomplete="name" required aria-describedby="bf-name-error" />
-                <span class="field-error" id="bf-name-error" aria-live="polite"></span>
-              </div>
-              <div class="field">
-                <label for="bf-org">Company or organisation</label>
-                <input id="bf-org" name="organisation" type="text" autocomplete="organization" />
-              </div>
-              <div class="field">
-                <label for="bf-email">Email address <span class="req" aria-hidden="true">*</span></label>
-                <input id="bf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="bf-email-error" />
-                <span class="field-error" id="bf-email-error" aria-live="polite"></span>
-              </div>
-              <div class="field">
-                <label for="bf-phone">Phone number</label>
-                <input id="bf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="bf-phone-error" />
-                <span class="field-error" id="bf-phone-error" aria-live="polite"></span>
-              </div>
-              <div class="field field--full">
-                <label for="bf-service">Service required <span class="req" aria-hidden="true">*</span></label>
-                <select id="bf-service" name="service" required aria-describedby="bf-service-error">
-                  <option value="">Select a service</option>
-                  {categoryServices.map((cat) => (
-                    <optgroup label={cat.title}>
-                      <option value={`${cat.title} — ${cat.slug === 'film-production' ? 'general enquiry' : 'overview'}`}>{cat.title} (general enquiry)</option>
-                      {servicesInCategory(cat.slug).map((s) => (
-                        <option value={s.title}>{s.title}</option>
-                      ))}
-                    </optgroup>
-                  ))}
-                  <option value="Other / not sure yet">Other / not sure yet</option>
-                </select>
-                <span class="field-error" id="bf-service-error" aria-live="polite"></span>
-              </div>
-              <div class="field">
-                <label for="bf-location">Project location</label>
-                <input id="bf-location" name="location" type="text" placeholder="City or venue, if known" />
-              </div>
-              <div class="field">
-                <label for="bf-date">Expected project date</label>
-                <input id="bf-date" name="date" type="date" />
-                <span class="field-hint">Optional. Leave blank if the date is not fixed yet.</span>
-              </div>
-              <div class="field field--full">
-                <label for="bf-description">Project description <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="bf-description" name="description" required aria-describedby="bf-description-error bf-description-hint"></textarea>
-                <span class="field-hint" id="bf-description-hint">
-                  Share the purpose, audience, key message, expected duration or event size, and anything already decided.
-                </span>
-                <span class="field-error" id="bf-description-error" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button class="btn" type="submit">
-                Prepare Email
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </button>
-              <a class="btn btn--outline" id="open-email-app" href="#" aria-disabled="true">
-                Open Email App
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </a>
-              <button class="btn btn--ghost" type="button" id="copy-brief">Copy Project Brief</button>
-            </div>
-
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-
-            <p class="form-note">
-              <strong>Please note:</strong> this website does not send, store or process your enquiry. “Prepare Email”
-              checks your entries and prepares the message. Nothing is sent until you press Send in your own email
-              application. No information is saved in this browser or on this website. If your email application does
-              not open, use <strong>Copy Project Brief</strong> and email it to
-              <a href={`mailto:${site.email}`}>{site.email}</a>, or call <a href={`tel:${site.phoneRaw}`}>{site.phoneDisplay}</a>.
+          <div class="composer-fallback" id="composer-fallback">
+            <h2 style="font-size:1.5rem;margin-bottom:0.4rem">Send us your project brief</h2>
+            <p style="color:var(--muted);font-size:0.94rem;margin-bottom:1.2rem">
+              The interactive project brief composer needs JavaScript. It is not available in this browser right now
+              (for example, if JavaScript is turned off or the script did not load). Please contact us directly:
             </p>
-          </form>
+            <div class="form-actions" style="margin-top:0">
+              <a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent('Project enquiry — Brothers Entertainment')}`}>
+                Email {site.email}
+              </a>
+              <a class="btn btn--outline" href={`tel:${site.phoneRaw}`}>Call {site.phoneDisplay}</a>
+            </div>
+            <p class="form-note">
+              In your email, include your name, organisation, the service you need, the project location, the expected
+              date and a short description of the project. Nothing you type on this website is sent by the website
+              itself.
+            </p>
+          </div>
+
+          <div class="composer" id="brief-composer" hidden>
+            <h2 style="font-size:1.5rem;margin-bottom:0.4rem">Prepare your project brief</h2>
+            <p style="color:var(--muted);font-size:0.94rem;margin-bottom:1.4rem">
+              Fill in the details below. The composer checks your entries, then prepares an email to
+              <strong>{site.email}</strong>. Fields marked <span style="color:var(--red)">*</span> are required. Nothing
+              is sent by this website.
+            </p>
+            <form id="brief-form" data-mailto={site.email} novalidate autocomplete="off">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bf-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="bf-name" type="text" autocomplete="name" aria-required="true" aria-describedby="bf-name-error" />
+                  <span class="field-error" id="bf-name-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="bf-org">Company or organisation</label>
+                  <input id="bf-org" type="text" autocomplete="organization" />
+                </div>
+                <div class="field">
+                  <label for="bf-email">Email address <span class="req" aria-hidden="true">*</span></label>
+                  <input id="bf-email" type="email" autocomplete="email" inputmode="email" aria-required="true" aria-describedby="bf-email-error" />
+                  <span class="field-error" id="bf-email-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="bf-phone">Phone number</label>
+                  <input id="bf-phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="bf-phone-error" />
+                  <span class="field-error" id="bf-phone-error" aria-live="polite"></span>
+                </div>
+                <div class="field field--full">
+                  <label for="bf-service">Service required <span class="req" aria-hidden="true">*</span></label>
+                  <select id="bf-service" aria-required="true" aria-describedby="bf-service-error">
+                    <option value="">Select a service</option>
+                    {categoryServices.map((cat) => (
+                      <optgroup label={cat.title}>
+                        <option value={`${cat.title} — ${cat.slug === 'film-production' ? 'general enquiry' : 'overview'}`}>{cat.title} (general enquiry)</option>
+                        {servicesInCategory(cat.slug).map((s) => (
+                          <option value={s.title}>{s.title}</option>
+                        ))}
+                      </optgroup>
+                    ))}
+                    <option value="Other / not sure yet">Other / not sure yet</option>
+                  </select>
+                  <span class="field-error" id="bf-service-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="bf-location">Project location</label>
+                  <input id="bf-location" type="text" placeholder="City or venue, if known" />
+                </div>
+                <div class="field">
+                  <label for="bf-date">Expected project date</label>
+                  <input id="bf-date" type="date" />
+                  <span class="field-hint">Optional. Leave blank if the date is not fixed yet.</span>
+                </div>
+                <div class="field field--full">
+                  <label for="bf-description">Project description <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="bf-description" aria-required="true" aria-describedby="bf-description-error bf-description-hint"></textarea>
+                  <span class="field-hint" id="bf-description-hint">
+                    Share the purpose, audience, key message, expected duration or event size, and anything already decided.
+                  </span>
+                  <span class="field-error" id="bf-description-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" type="submit" id="prepare-email">
+                  Prepare Email
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 3.5L12.5 8 8 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <a class="btn btn--outline is-disabled" id="open-email-app" role="button" tabindex="0">
+                  Open Email App
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </a>
+                <button class="btn btn--ghost" type="button" id="copy-brief">Copy Project Brief</button>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+
+              <p class="form-note">
+                <strong>Please note:</strong> this website does not send, store or process your enquiry. “Prepare Email”
+                checks your entries and prepares the message. Nothing is sent until you press Send in your own email
+                application. No information is saved in this browser or on this website, and the form is never
+                submitted to the website server, so your details do not appear in the page address. If your email
+                application does not open, use <strong>Copy Project Brief</strong> and email it to
+                <a href={`mailto:${site.email}`}>{site.email}</a>, or call <a href={`tel:${site.phoneRaw}`}>{site.phoneDisplay}</a>.
+              </p>
+            </form>
+          </div>
         </div>
       </div>
     </div>

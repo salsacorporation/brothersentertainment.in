@@ -24,3 +24,10 @@ Brothers Ent Updated Profile1.pdf
 *.pdf
 private/
 backups/
+
+# release archives and evidence packages
+*.zip
+*.zip.sha256
+
+# release report
+/FINAL-REPORT.md

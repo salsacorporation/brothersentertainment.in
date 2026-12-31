@@ -1,6 +1,8 @@
 ---
 import type { Project } from '../data/projects';
 import { categoryLabel, projectHref } from '../data/projects';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { CARD_SIZES, imageBase } from '../lib/images';
 
 interface Props {
   project: Project;
@@ -13,6 +15,9 @@ const { project: p, showLink = true, lightbox = true } = Astro.props;
 const href = projectHref(p);
 const cats = p.categories.join(' ');
 const search = `${p.title} ${p.client} ${p.summary} ${p.categories.map(categoryLabel).join(' ')}`.toLowerCase();
+// Genuine project photographs are ~405 px wide. The lightbox opens the 810 px variant
+// and never enlarges the image beyond that.
+const lightboxSrc = p.image ? `${imageBase(p.image)}-810.jpg` : '';
 ---
 
 <article class="project-card" id={`project-${p.slug}`} data-categories={cats} data-search={search}>
@@ -24,18 +29,18 @@ const search = `${p.title} ${p.client} ${p.summary} ${p.categories.map(categoryL
             class="project-thumb"
             type="button"
             data-lightbox
-            data-src={p.image}
+            data-src={lightboxSrc}
             data-alt={p.imageAlt}
             data-title={p.title}
             data-caption={p.summary}
             aria-label={`View photo: ${p.title}`}
           >
-            <img src={p.image} alt={p.imageAlt} width="900" height="562" loading="lazy" decoding="async" />
+            <ResponsiveImage src={p.image} sizes={CARD_SIZES} alt={p.imageAlt || p.title} width={405} height={230} loading="lazy" />
             <span class="tag thumb-tag">{categoryLabel(p.categories[0])}</span>
           </button>
         ) : (
           <a class="project-thumb" href={href} aria-label={p.title}>
-            <img src={p.image} alt={p.imageAlt} width="900" height="562" loading="lazy" decoding="async" />
+            <ResponsiveImage src={p.image} sizes={CARD_SIZES} alt={p.imageAlt || p.title} width={405} height={230} loading="lazy" />
             <span class="tag thumb-tag">{categoryLabel(p.categories[0])}</span>
           </a>
         )}
